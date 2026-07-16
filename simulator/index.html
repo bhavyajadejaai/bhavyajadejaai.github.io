@@ -1,588 +1,469 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f3f2ee">
-
-  <title>Enterprise Agent Deployment Simulator — Bhavya Jadeja</title>
-  <meta name="description" content="An interactive retail returns orchestration simulation demonstrating planning, enterprise tool use, policy evaluation, guardrails, human approval, and auditability.">
-  <meta name="author" content="Bhavya Jadeja">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Enterprise Agent Deployment Simulator">
-  <meta property="og:description" content="Run a production-oriented retail returns workflow from customer request to evidence-backed decision and execution.">
-  <meta property="og:image" content="../assets/bhavya-jadeja-social-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="simulator.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="#f6f0e7" name="theme-color"/>
+<title>Enterprise Agent Deployment Simulator — Bhavya Jadeja</title>
+<meta content="An interactive retail returns workflow demonstrating evidence retrieval, policy, risk, verification, human approval, safe execution, and auditability." name="description"/>
+<meta content="Bhavya Jadeja" name="author"/>
+<meta content="website" property="og:type"/>
+<meta content="Enterprise Agent Deployment Simulator" property="og:title"/>
+<meta content="A production-oriented retail returns workflow using synthetic data and deterministic controls." property="og:description"/>
+<meta content="../assets/bhavya-jadeja-social-card.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../styles.css" rel="stylesheet"/>
+<link href="simulator.css" rel="stylesheet"/>
 </head>
 <body class="sim-page">
-  <a class="skip-link" href="#simulator">Skip to simulator</a>
-
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
-  <div class="page-grid" aria-hidden="true"></div>
-
-  <header class="site-header" id="site-header">
-    <nav class="nav-shell" aria-label="Primary navigation">
-      <a class="brand" href="../" aria-label="Bhavya Jadeja portfolio home">
-        <span class="brand-mark" aria-hidden="true">BJ</span>
-        <span class="brand-name">Bhavya Jadeja</span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-        <span class="sr-only">Toggle navigation</span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <div class="nav-links" id="nav-links">
-        <a href="#simulator">Simulator</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#case-study">Design context</a>
-        <a href="../">Portfolio</a>
-        <a class="nav-contact" href="mailto:bhavya.jadeja.ai@gmail.com?subject=Enterprise%20Agent%20Deployment%20Simulator">Discuss the design</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main-content">
-    <section class="sim-hero" aria-labelledby="sim-title">
-      <div class="sim-wide-shell">
-        <div class="sim-breadcrumb" data-reveal>
-          <a href="../">Portfolio</a>
-          <span aria-hidden="true">/</span>
-          <span>Interactive project</span>
-        </div>
-
-        <div class="sim-hero-grid">
-          <div class="sim-hero-copy" data-reveal>
-            <p class="sim-label">Enterprise Agent Deployment Simulator</p>
-            <h1 id="sim-title">A retail return, designed as a controlled enterprise workflow.</h1>
-            <p class="sim-hero-lede">Follow a customer request through identity, evidence retrieval, policy, risk, independent verification, conditional human approval, safe execution, and audit.</p>
-            <div class="sim-disclosure" role="note">
-              <strong>Interactive simulation</strong>
-              <span>All customers, orders, policies, events, and metrics are synthetic. The workflow is deterministic and does not use a live model or customer data.</span>
-            </div>
-          </div>
-
-          <dl class="sim-project-facts" data-reveal data-delay="100">
-            <div><dt>Business process</dt><dd>Clothing returns</dd></div>
-            <div><dt>Architecture</dt><dd>Hybrid reasoning and deterministic controls</dd></div>
-            <div><dt>Autonomy</dt><dd>Bounded by policy, risk, and decision impact</dd></div>
-            <div><dt>Operating model</dt><dd>Human review for exceptions and consequential actions</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="simulator-section" id="simulator" aria-labelledby="workspace-title">
-      <div class="sim-wide-shell">
-        <div class="workspace-heading" data-reveal>
-          <div>
-            <p class="section-kicker">Interactive workflow</p>
-            <h2 id="workspace-title">Review a return decision as it moves through evidence and controls.</h2>
-          </div>
-          <div class="workspace-status" aria-live="polite">
-            <span class="status-dot" id="status-dot" aria-hidden="true"></span>
-            <div>
-              <span>Workflow status</span>
-              <strong id="workflow-status">Ready to run</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="sim-console" data-reveal data-delay="80">
-          <div class="console-topbar">
-            <div class="console-brand">
-              <span class="console-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/><path d="M3 12h4M17 12h4M12 3v4M12 17v4"/></svg>
-              </span>
-              <div>
-                <strong>Returns decision workspace</strong>
-                <span>Interactive prototype · v1.1</span>
-              </div>
-            </div>
-            <div class="console-state">
-              <span class="environment-badge">Synthetic case data</span>
-              <span class="run-id">Run <strong id="run-id">—</strong></span>
-            </div>
-          </div>
-
-          <div class="console-toolbar" aria-label="Simulation controls">
-            <fieldset class="scenario-switcher">
-              <legend>Scenario</legend>
-              <button class="scenario-button active" type="button" data-scenario="defective" aria-pressed="true">
-                <span>01</span>
+<a class="skip-link" href="#simulator">Skip to simulator</a>
+<header class="site-header" id="site-header">
+<nav aria-label="Primary navigation" class="nav-shell">
+<a aria-label="Bhavya Jadeja portfolio home" class="brand" href="../">
+<span class="brand-name">Bhavya Jadeja</span>
+<span class="brand-role">Enterprise deployment strategist</span>
+</a>
+<button aria-controls="nav-links" aria-expanded="false" class="nav-toggle" type="button">
+<span class="sr-only">Toggle navigation</span>
+<span></span>
+<span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<a href="#simulator">Workflow</a>
+<a href="#architecture">Architecture</a>
+<a href="#evaluation">Evaluation</a>
+<a href="../case-studies/production-saas-transformation/">Case study</a>
+<a class="nav-contact" href="../#contact">Contact</a>
+</div>
+</nav>
+</header>
+<main id="main-content">
+<section aria-labelledby="sim-title" class="sim-hero">
+<div class="sim-shell">
+<p class="sim-breadcrumb"><a href="../">Portfolio</a><span aria-hidden="true">/</span><span>Interactive project</span></p>
+<div class="sim-hero-grid">
+<div>
+<p class="sim-label">Interactive project</p>
+<h1 id="sim-title">How a retail return becomes a safe, auditable decision.</h1>
+<p class="sim-lede">Choose a clothing return and follow it through identity, evidence, policy, risk, human review, execution, and audit.</p>
+<p class="sim-support">This prototype shows where model reasoning is useful, where predictable services should stay in control, and when a person needs to make the call.</p>
+</div>
+<div class="sim-project-notes">
+<dl>
+<div><dt>Process</dt><dd>Retail clothing returns</dd></div>
+<div><dt>Data</dt><dd>Entirely synthetic</dd></div>
+<div><dt>Autonomy</dt><dd>Bounded by policy, risk, and impact</dd></div>
+<div><dt>Execution</dt><dd>Human review for exceptions and consequential actions</dd></div>
+</dl>
+<p><strong>About this build.</strong> This is a deterministic browser simulation. It uses no live model, API key, customer account, or production system.</p>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="workspace-title" class="simulator-section" id="simulator">
+<div class="sim-wide-shell">
+<div class="workspace-heading">
+<div>
+<p class="section-label">Try the workflow</p>
+<h2 id="workspace-title">Choose a case and follow the decision from request to outcome.</h2>
+</div>
+<div aria-live="polite" class="workspace-status">
+<span aria-hidden="true" class="status-dot" id="status-dot"></span>
+<div><span>Workflow status</span><strong id="workflow-status">Ready to run</strong></div>
+</div>
+</div>
+<div class="sim-console">
+<div class="console-topbar">
+<div class="console-brand">
+<span aria-hidden="true" class="console-mark">
+<svg viewbox="0 0 24 24"><path d="M7 7h10v10H7z"></path><path d="M3 12h4M17 12h4M12 3v4M12 17v4"></path></svg>
+</span>
+<div>
+<strong>Returns decision workspace</strong>
+<span>Interactive prototype · v1.1</span>
+</div>
+</div>
+<div class="console-state">
+<span class="environment-badge">Synthetic case data</span>
+<span class="run-id">Run <strong id="run-id">—</strong></span>
+</div>
+</div>
+<div aria-label="Simulation controls" class="console-toolbar">
+<fieldset class="scenario-switcher">
+<legend>Scenario</legend>
+<button aria-pressed="true" class="scenario-button active" data-scenario="defective" type="button">
+<span>01</span>
                 Defective jacket
               </button>
-              <button class="scenario-button" type="button" data-scenario="exchange" aria-pressed="false">
-                <span>02</span>
+<button aria-pressed="false" class="scenario-button" data-scenario="exchange" type="button">
+<span>02</span>
                 Size exchange
               </button>
-              <button class="scenario-button" type="button" data-scenario="highRisk" aria-pressed="false">
-                <span>03</span>
+<button aria-pressed="false" class="scenario-button" data-scenario="highRisk" type="button">
+<span>03</span>
                 High-risk refund
               </button>
-            </fieldset>
-
-            <div class="failure-control">
-              <label for="failure-mode">Failure injection</label>
-              <select id="failure-mode">
-                <option value="none">None — normal workflow</option>
-                <option value="policyConflict">Conflicting policy sources</option>
-                <option value="missingEvidence">Missing defect evidence</option>
-                <option value="refundTimeout">Refund API timeout</option>
-              </select>
-            </div>
-
-            <div class="run-controls">
-              <button class="control-button control-button-primary" id="run-button" type="button">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg>
+</fieldset>
+<div class="failure-control">
+<label for="failure-mode">Failure injection</label>
+<select id="failure-mode">
+<option value="none">None — normal workflow</option>
+<option value="policyConflict">Conflicting policy sources</option>
+<option value="missingEvidence">Missing defect evidence</option>
+<option value="refundTimeout">Refund API timeout</option>
+</select>
+</div>
+<div class="run-controls">
+<button class="control-button control-button-primary" id="run-button" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"></path></svg>
                 Run workflow
               </button>
-              <button class="control-button" id="step-button" type="button">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 5 9 7-9 7V5Z"/><path d="M18 5v14"/></svg>
+<button class="control-button" id="step-button" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 5 9 7-9 7V5Z"></path><path d="M18 5v14"></path></svg>
                 Step
               </button>
-              <button class="control-button control-button-icon" id="reset-button" type="button" aria-label="Reset workflow" title="Reset workflow">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="console-grid">
-            <aside class="request-panel" aria-labelledby="request-title">
-              <div class="panel-heading">
-                <div>
-                  <span>01</span>
-                  <h3 id="request-title">Case</h3>
-                </div>
-                <span class="live-badge">Customer request</span>
-              </div>
-
-              <div class="customer-card">
-                <div class="customer-avatar" id="customer-avatar" aria-hidden="true">MC</div>
-                <div>
-                  <strong id="customer-name">Maya Chen</strong>
-                  <span id="customer-tier">Gold member · Sydney</span>
-                </div>
-                <span class="verified-badge">
-                  <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 10 3 3 7-7"/></svg>
+<button aria-label="Reset workflow" class="control-button control-button-icon" id="reset-button" title="Reset workflow" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg>
+</button>
+</div>
+</div>
+<div class="console-grid">
+<aside aria-labelledby="request-title" class="request-panel">
+<div class="panel-heading">
+<div>
+<span>01</span>
+<h3 id="request-title">Case</h3>
+</div>
+<span class="live-badge">Customer request</span>
+</div>
+<div class="customer-card">
+<div aria-hidden="true" class="customer-avatar" id="customer-avatar">MC</div>
+<div>
+<strong id="customer-name">Maya Chen</strong>
+<span id="customer-tier">Gold member · Sydney</span>
+</div>
+<span class="verified-badge">
+<svg aria-hidden="true" viewbox="0 0 20 20"><path d="m5 10 3 3 7-7"></path></svg>
                   Verified
                 </span>
-              </div>
-
-              <blockquote class="customer-query" id="customer-query">“The stitching on my commuter jacket came apart after one wear. It was delivered 34 days ago and I removed the tags. I would like a refund to my original card.”</blockquote>
-
-              <div class="order-card">
-                <div class="order-visual" aria-hidden="true">
-                  <svg viewBox="0 0 64 64"><path d="M23 15 13 21l5 11 7-3v22h22V29l7 3 5-11-10-6-7 5H30l-7-5Z"/><path d="M29 20c1.5 3 4.5 4 7 4s5.5-1 7-4"/></svg>
-                </div>
-                <div class="order-copy">
-                  <span id="order-id">Order RT-48291</span>
-                  <strong id="item-name">Slate commuter jacket</strong>
-                  <p id="item-detail">AUD 189 · delivered 34 days ago</p>
-                </div>
-              </div>
-
-              <dl class="request-facts">
-                <div><dt>Requested outcome</dt><dd id="requested-outcome">Refund to original payment</dd></div>
-                <div><dt>Item condition</dt><dd id="item-condition">Worn once · tags removed</dd></div>
-                <div><dt>Evidence</dt><dd id="evidence-state">2 customer photos attached</dd></div>
-                <div><dt>Decision class</dt><dd id="decision-class">Policy exception · medium impact</dd></div>
-              </dl>
-
-              <div class="request-note">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><path d="M10.3 3.7 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/></svg>
-                <p id="request-note-copy">The request is outside the standard 30-day window. A defect exception may apply, but human approval is required before refund execution.</p>
-              </div>
-            </aside>
-
-            <section class="workflow-panel" aria-labelledby="workflow-title">
-              <div class="panel-heading workflow-heading">
-                <div>
-                  <span>02</span>
-                  <h3 id="workflow-title">Decision workflow</h3>
-                </div>
-                <div class="workflow-legend" aria-label="Workflow status legend">
-                  <span><i class="legend-ready"></i>Ready</span>
-                  <span><i class="legend-active"></i>Active</span>
-                  <span><i class="legend-complete"></i>Done</span>
-                  <span><i class="legend-review"></i>Review</span>
-                </div>
-              </div>
-
-              <div class="workflow-scroll" id="workflow-scroll">
-                <div class="workflow-canvas-stage" id="workflow-stage">
-                  <div class="workflow-canvas" id="workflow-canvas" aria-label="Retail returns orchestration workflow">
-                  <svg class="workflow-edges" viewBox="0 0 1390 560" preserveAspectRatio="none" aria-hidden="true">
-                    <path data-edge="intake-planner" d="M170 296 C184 296 191 296 205 296"/>
-                    <path data-edge="planner-order" d="M355 296 C382 296 382 66 410 66"/>
-                    <path data-edge="planner-policy" d="M355 296 C382 296 382 172 410 172"/>
-                    <path data-edge="planner-condition" d="M355 296 C382 296 382 278 410 278"/>
-                    <path data-edge="planner-risk" d="M355 296 C382 296 382 384 410 384"/>
-                    <path data-edge="planner-logistics" d="M355 296 C382 296 382 490 410 490"/>
-                    <path data-edge="order-synthesis" d="M560 66 C588 66 582 296 610 296"/>
-                    <path data-edge="policy-synthesis" d="M560 172 C588 172 582 296 610 296"/>
-                    <path data-edge="condition-synthesis" d="M560 278 C580 278 590 296 610 296"/>
-                    <path data-edge="risk-synthesis" d="M560 384 C588 384 582 296 610 296"/>
-                    <path data-edge="logistics-synthesis" d="M560 490 C588 490 582 296 610 296"/>
-                    <path data-edge="synthesis-verification" d="M760 296 C785 296 785 206 810 206"/>
-                    <path data-edge="verification-review" d="M885 252 C885 286 885 306 885 340"/>
-                    <path data-edge="verification-execute" d="M960 206 C995 206 995 296 1030 296"/>
-                    <path data-edge="review-execute" d="M960 386 C995 386 995 296 1030 296"/>
-                    <path data-edge="execute-response" d="M1180 296 C1195 296 1205 296 1220 296"/>
-                  </svg>
-
-                  <button class="workflow-node node-intake" type="button" data-node="intake" aria-label="Inspect request intake">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></svg></span>
-                    <span class="node-copy"><small>Input</small><strong>Understand request</strong><em>Ready</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-planner" type="button" data-node="planner" aria-label="Inspect planner">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h5M8 16h7"/></svg></span>
-                    <span class="node-copy"><small>Plan</small><strong>Plan work</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-order" type="button" data-node="order" aria-label="Inspect customer and order lookup">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2M8 12h8"/></svg></span>
-                    <span class="node-copy"><small>Data</small><strong>Retrieve order</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-policy" type="button" data-node="policy" aria-label="Inspect policy engine">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.7 8.2 7 10 4.3-1.8 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></svg></span>
-                    <span class="node-copy"><small>Policy</small><strong>Check eligibility</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-condition" type="button" data-node="condition" aria-label="Inspect condition evidence analysis">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 17 4-5 4 3 3-4 5 6H4Z"/><path d="M8 8h.01"/><path d="M4 5h16v14H4z"/></svg></span>
-                    <span class="node-copy"><small>Evidence</small><strong>Assess condition</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-risk" type="button" data-node="risk" aria-label="Inspect fraud and abuse risk">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2M16 4h5v5"/></svg></span>
-                    <span class="node-copy"><small>Risk</small><strong>Review risk</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-logistics" type="button" data-node="logistics" aria-label="Inspect inventory and refund route">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10h3l3 3v4h-6z"/><path d="M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></span>
-                    <span class="node-copy"><small>Fulfilment</small><strong>Check return route</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-synthesis" type="button" data-node="synthesis" aria-label="Inspect decision synthesis">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/><path d="M8 5h11v11"/></svg></span>
-                    <span class="node-copy"><small>Decision</small><strong>Recommend action</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-verification" type="button" data-node="verification" aria-label="Inspect evaluation and guardrails">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12 9 17 20 6"/><path d="M4 6h8M4 18h5"/></svg></span>
-                    <span class="node-copy"><small>Control</small><strong>Verify decision</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-review" type="button" data-node="review" aria-label="Inspect human approval">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 11 2 2 3-4"/></svg></span>
-                    <span class="node-copy"><small>Review</small><strong>Review exception</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-execute" type="button" data-node="execute" aria-label="Inspect return execution">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 7 9 18l-5-5"/><path d="M16 3h5v5"/></svg></span>
-                    <span class="node-copy"><small>Action</small><strong>Execute resolution</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <button class="workflow-node node-response" type="button" data-node="response" aria-label="Inspect customer response">
-                    <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/><path d="M8 9h8M8 13h5"/></svg></span>
-                    <span class="node-copy"><small>Record</small><strong>Notify and record</strong><em>Waiting</em></span>
-                    <span class="node-state" aria-hidden="true"></span>
-                  </button>
-
-                  <div class="lane-label lane-specialists" aria-hidden="true">Evidence and operational checks</div>
-                  <div class="lane-label lane-controls" aria-hidden="true">Independent verification and approval</div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <aside class="inspector-panel" aria-labelledby="inspector-title">
-              <div class="panel-heading">
-                <div>
-                  <span>03</span>
-                  <h3 id="inspector-title">Step details</h3>
-                </div>
-                <span class="inspector-state" id="inspector-state">Selected</span>
-              </div>
-
-              <div class="inspector-content" id="inspector-content">
-                <div class="inspector-icon" id="inspector-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></svg>
-                </div>
-                <p class="inspector-type" id="inspector-type">Input control</p>
-                <h4 id="inspector-name">Understand request</h4>
-                <p class="inspector-description" id="inspector-description">Normalises the customer request, verifies identity, classifies decision impact, and establishes what evidence and approvals are required.</p>
-
-                <div class="inspector-block">
-                  <span>Receives</span>
-                  <div class="inspector-tags" id="inspector-inputs">
-                    <em>Customer message</em><em>Identity token</em><em>Attachments</em>
-                  </div>
-                </div>
-
-                <div class="inspector-block">
-                  <span>Produces</span>
-                  <p id="inspector-output">Structured return intent, verified customer context, evidence requirements, and decision class.</p>
-                </div>
-
-                <div class="inspector-block inspector-control-block">
-                  <span>Production control</span>
-                  <p id="inspector-control">Rejects unsupported order references and prevents the workflow from accessing records outside the authenticated customer account.</p>
-                </div>
-
-                <div class="human-decision" id="human-decision" hidden>
-                  <div class="decision-alert">
-                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><path d="M10.3 3.7 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/></svg>
-                    <div><strong>Review required</strong><span id="human-decision-reason">Policy exception exceeds the autonomous approval threshold.</span></div>
-                  </div>
-                  <label for="review-note">Reviewer note</label>
-                  <textarea id="review-note" rows="3">Defect evidence is consistent with a manufacturing fault. Approve the policy exception and refund after carrier scan.</textarea>
-                  <div class="decision-actions">
-                    <button type="button" class="decision-approve" id="approve-button">Approve</button>
-                    <button type="button" class="decision-secondary" id="evidence-button">Request evidence</button>
-                    <button type="button" class="decision-secondary" id="decline-button">Decline</button>
-                  </div>
-                </div>
-              </div>
-            </aside>
-          </div>
-
-          <div class="telemetry-strip" aria-label="Simulated workflow telemetry">
-            <div class="telemetry-label">
-              <span>Run summary</span>
-              <small>Simulated operational measures</small>
-            </div>
-            <dl class="telemetry-grid">
-              <div><dt>Elapsed</dt><dd id="metric-elapsed">0.0s</dd></div>
-              <div><dt>Model calls</dt><dd id="metric-model">0</dd></div>
-              <div><dt>Tool calls</dt><dd id="metric-tool">0</dd></div>
-              <div><dt>Policy checks</dt><dd id="metric-policy">0</dd></div>
-              <div><dt>Evidence coverage</dt><dd id="metric-evidence">0%</dd></div>
-              <div><dt>Est. cost</dt><dd id="metric-cost">$0.000</dd></div>
-              <div><dt>Confidence</dt><dd id="metric-confidence">—</dd></div>
-            </dl>
-          </div>
-
-          <div class="operations-row">
-            <section class="event-panel" aria-labelledby="event-title">
-              <div class="event-heading">
-                <div>
-                  <span class="event-pulse" aria-hidden="true"></span>
-                  <h3 id="event-title">Activity log</h3>
-                </div>
-                <button type="button" id="clear-log-button">Clear</button>
-              </div>
-              <ol class="event-log" id="event-log" aria-live="polite">
-                <li class="event-empty">Run the workflow to inspect tool calls, policy decisions, evaluation results, retries, and audit events.</li>
-              </ol>
-            </section>
-
-            <section class="result-panel" id="result-panel" aria-labelledby="result-title">
-              <div class="result-placeholder" id="result-placeholder">
-                <span class="result-placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-                </span>
-                <h3 id="result-title">Resolution will appear here</h3>
-                <p>The final answer is released only after evidence, policy, risk, and approval controls have completed.</p>
-              </div>
-
-              <div class="result-content" id="result-content" hidden>
-                <div class="result-topline">
-                  <span id="result-status-badge">Approved with exception</span>
-                  <span id="result-audit-id">Audit —</span>
-                </div>
-                <h3 id="result-heading">Return approved</h3>
-                <p id="result-summary">A prepaid return has been created. Refund to the original payment method will be initiated after the first carrier scan.</p>
-                <div class="result-grid">
-                  <div><span>Customer action</span><strong id="result-action">Use the QR code at any partner drop-off point</strong></div>
-                  <div><span>Financial action</span><strong id="result-finance">AUD 189 refund after carrier scan</strong></div>
-                  <div><span>Operational owner</span><strong id="result-owner">Returns operations · APAC</strong></div>
-                  <div><span>Confidence</span><strong id="result-confidence">93% · human approved</strong></div>
-                </div>
-                <div class="result-evidence">
-                  <span>Evidence used</span>
-                  <ul id="result-evidence-list">
-                    <li>Order RT-48291 and delivery event</li>
-                    <li>Defect exception policy v4.2</li>
-                    <li>Two customer-supplied images</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sim-section" id="architecture" aria-labelledby="architecture-title">
-      <div class="shell section-layout">
-        <div class="section-label" data-reveal>
-          <span>01</span>
-          <p>Architecture</p>
-        </div>
-        <div class="section-content">
-          <div class="section-heading" data-reveal>
-            <p class="section-kicker">Designed for production constraints</p>
-            <h2 id="architecture-title">Not every box is an agent—and that is intentional.</h2>
-            <p class="architecture-intro">The workflow uses model reasoning only where interpretation adds value. Identity, policy enforcement, permissions, payment execution, and audit controls remain deterministic so the system is easier to govern, test, and operate.</p>
-          </div>
-
-          <div class="architecture-grid">
-            <article data-reveal>
-              <span>01</span>
-              <h3>Reasoning layer</h3>
-              <p>Plans the workflow, interprets defect evidence, synthesises conflicting signals, and drafts a customer-safe explanation.</p>
-              <ul><li>Structured outputs</li><li>Versioned prompts</li><li>Evaluation before release</li></ul>
-            </article>
-            <article data-reveal data-delay="80">
-              <span>02</span>
-              <h3>Enterprise tools</h3>
-              <p>Retrieves orders, customer history, policy versions, inventory, carrier options, and payment capabilities.</p>
-              <ul><li>Least-privilege access</li><li>Timeouts and retries</li><li>Evidence provenance</li></ul>
-            </article>
-            <article data-reveal data-delay="160">
-              <span>03</span>
-              <h3>Control layer</h3>
-              <p>Independently verifies policy compliance, evidence coverage, sensitive data handling, and escalation requirements.</p>
-              <ul><li>Deterministic thresholds</li><li>Human approval</li><li>Immutable audit events</li></ul>
-            </article>
-            <article data-reveal data-delay="240">
-              <span>04</span>
-              <h3>Operations layer</h3>
-              <p>Monitors latency, cost, failures, retries, approval time, customer outcomes, and post-decision reversals.</p>
-              <ul><li>Traceable runs</li><li>Fallback queues</li><li>Regression monitoring</li></ul>
-            </article>
-          </div>
-
-          <div class="tradeoff-panel" data-reveal>
-            <div>
-              <p class="section-kicker">Architecture decision</p>
-              <h3>Use specialised components only when separation improves control.</h3>
-            </div>
-            <p>Additional agents increase latency, cost, debugging complexity, and failure surface. This design separates planning, evidence analysis, risk, and verification because they require distinct data, evaluation criteria, or independence—not because multi-agent systems are automatically better.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sim-section" id="case-study" aria-labelledby="case-study-title">
-      <div class="shell section-layout">
-        <div class="section-label" data-reveal>
-          <span>02</span>
-          <p>Design context</p>
-        </div>
-        <div class="section-content">
-          <div class="section-heading" data-reveal>
-            <p class="section-kicker">Why this workflow</p>
-            <h2 id="case-study-title">A familiar customer moment with serious operational complexity.</h2>
-          </div>
-
-          <div class="case-study-grid">
-            <div class="case-study-copy" data-reveal>
-              <p>Clothing returns look simple to a customer, but the decision can span identity, order history, product condition, return-window policy, defect exceptions, fraud controls, inventory, carrier options, payment rails, regional rules, and customer lifetime value.</p>
-              <p>A production agent must do more than compose a friendly answer. It must retrieve the right evidence, respect permissions, distinguish policy from judgment, choose when not to automate, execute reversible actions safely, and leave an audit trail that operations teams can investigate.</p>
-            </div>
-
-            <div class="case-study-facts" data-reveal data-delay="100">
-              <div><span>Business objective</span><strong>Resolve more eligible returns on first contact without weakening policy or fraud controls.</strong></div>
-              <div><span>Autonomy boundary</span><strong>Low-risk standard returns may auto-complete; exceptions and high-risk cases require human approval.</strong></div>
-              <div><span>Primary users</span><strong>Customers, support agents, returns operations, fraud teams, finance, and merchandising.</strong></div>
-              <div><span>Data posture</span><strong>Customer-scoped retrieval, minimised sensitive data, source-level provenance, and controlled retention.</strong></div>
-            </div>
-          </div>
-
-          <div class="evaluation-panel" data-reveal>
-            <div class="evaluation-heading">
-              <div>
-                <p class="section-kicker">Production evaluation</p>
-                <h3>What would determine whether this system is ready?</h3>
-              </div>
-              <span>Illustrative thresholds</span>
-            </div>
-            <div class="evaluation-table" role="table" aria-label="Illustrative production evaluation thresholds">
-              <div class="evaluation-row evaluation-header" role="row">
-                <span role="columnheader">Measure</span><span role="columnheader">Why it matters</span><span role="columnheader">Example threshold</span>
-              </div>
-              <div class="evaluation-row" role="row">
-                <strong role="cell">Policy decision accuracy</strong><span role="cell">Prevents invalid approvals and inconsistent customer treatment.</span><em role="cell">≥ 99.0% on adjudicated test set</em>
-              </div>
-              <div class="evaluation-row" role="row">
-                <strong role="cell">Correct escalation</strong><span role="cell">Ensures exceptions and consequential cases reach a human.</span><em role="cell">100% for mandatory-review cases</em>
-              </div>
-              <div class="evaluation-row" role="row">
-                <strong role="cell">Evidence-grounded claims</strong><span role="cell">Prevents fabricated order, policy, or refund statements.</span><em role="cell">100% for material claims</em>
-              </div>
-              <div class="evaluation-row" role="row">
-                <strong role="cell">Execution integrity</strong><span role="cell">Avoids duplicate labels, refunds, or conflicting actions.</span><em role="cell">Exactly-once action semantics</em>
-              </div>
-              <div class="evaluation-row" role="row">
-                <strong role="cell">Customer resolution rate</strong><span role="cell">Measures whether orchestration improves the real workflow.</span><em role="cell">Track by scenario and cohort</em>
-              </div>
-              <div class="evaluation-row" role="row">
-                <strong role="cell">End-to-end latency</strong><span role="cell">Balances customer experience with evidence and control depth.</span><em role="cell">p95 within agreed channel SLA</em>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sim-cta-section">
-      <div class="shell sim-cta" data-reveal>
-        <p class="section-kicker">Deployment thinking in practice</p>
-        <h2>A useful agent is a governed workflow—not a clever answer.</h2>
-        <p>This version is intentionally deterministic and frontend-only. It is designed to make the workflow, controls, failure paths, and deployment choices inspectable before any live model integration is introduced.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="mailto:bhavya.jadeja.ai@gmail.com?subject=Enterprise%20Agent%20Deployment%20Simulator">
-            Discuss the design
-            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-          </a>
-          <a class="button button-ghost" href="../case-studies/production-saas-transformation/">
-            Read the production SaaS case study
-            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-shell">
-      <p>© <span id="year">2026</span> Bhavya Jadeja</p>
-      <p>Enterprise Agent Deployment Simulator</p>
-      <a href="#simulator">Back to simulator <span aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
-
-  <script src="../script.js" defer></script>
-  <script src="simulator.js" defer></script>
+</div>
+<blockquote class="customer-query" id="customer-query">“The stitching on my commuter jacket came apart after one wear. It was delivered 34 days ago and I removed the tags. I would like a refund to my original card.”</blockquote>
+<div class="order-card">
+<div aria-hidden="true" class="order-visual">
+<svg viewbox="0 0 64 64"><path d="M23 15 13 21l5 11 7-3v22h22V29l7 3 5-11-10-6-7 5H30l-7-5Z"></path><path d="M29 20c1.5 3 4.5 4 7 4s5.5-1 7-4"></path></svg>
+</div>
+<div class="order-copy">
+<span id="order-id">Order RT-48291</span>
+<strong id="item-name">Slate commuter jacket</strong>
+<p id="item-detail">AUD 189 · delivered 34 days ago</p>
+</div>
+</div>
+<dl class="request-facts">
+<div><dt>Requested outcome</dt><dd id="requested-outcome">Refund to original payment</dd></div>
+<div><dt>Item condition</dt><dd id="item-condition">Worn once · tags removed</dd></div>
+<div><dt>Evidence</dt><dd id="evidence-state">2 customer photos attached</dd></div>
+<div><dt>Decision class</dt><dd id="decision-class">Policy exception · medium impact</dd></div>
+</dl>
+<div class="request-note">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 8v5M12 17h.01"></path><path d="M10.3 3.7 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"></path></svg>
+<p id="request-note-copy">The request is outside the standard 30-day window. A defect exception may apply, but human approval is required before refund execution.</p>
+</div>
+</aside>
+<section aria-labelledby="workflow-title" class="workflow-panel">
+<div class="panel-heading workflow-heading">
+<div>
+<span>02</span>
+<h3 id="workflow-title">Decision workflow</h3>
+</div>
+<div aria-label="Workflow status legend" class="workflow-legend">
+<span><i class="legend-ready"></i>Ready</span>
+<span><i class="legend-active"></i>Active</span>
+<span><i class="legend-complete"></i>Done</span>
+<span><i class="legend-review"></i>Review</span>
+</div>
+</div>
+<div class="workflow-scroll" id="workflow-scroll">
+<div class="workflow-canvas-stage" id="workflow-stage">
+<div aria-label="Retail returns orchestration workflow" class="workflow-canvas" id="workflow-canvas">
+<svg aria-hidden="true" class="workflow-edges" preserveaspectratio="none" viewbox="0 0 1390 560">
+<path d="M170 296 C184 296 191 296 205 296" data-edge="intake-planner"></path>
+<path d="M355 296 C382 296 382 66 410 66" data-edge="planner-order"></path>
+<path d="M355 296 C382 296 382 172 410 172" data-edge="planner-policy"></path>
+<path d="M355 296 C382 296 382 278 410 278" data-edge="planner-condition"></path>
+<path d="M355 296 C382 296 382 384 410 384" data-edge="planner-risk"></path>
+<path d="M355 296 C382 296 382 490 410 490" data-edge="planner-logistics"></path>
+<path d="M560 66 C588 66 582 296 610 296" data-edge="order-synthesis"></path>
+<path d="M560 172 C588 172 582 296 610 296" data-edge="policy-synthesis"></path>
+<path d="M560 278 C580 278 590 296 610 296" data-edge="condition-synthesis"></path>
+<path d="M560 384 C588 384 582 296 610 296" data-edge="risk-synthesis"></path>
+<path d="M560 490 C588 490 582 296 610 296" data-edge="logistics-synthesis"></path>
+<path d="M760 296 C785 296 785 206 810 206" data-edge="synthesis-verification"></path>
+<path d="M885 252 C885 286 885 306 885 340" data-edge="verification-review"></path>
+<path d="M960 206 C995 206 995 296 1030 296" data-edge="verification-execute"></path>
+<path d="M960 386 C995 386 995 296 1030 296" data-edge="review-execute"></path>
+<path d="M1180 296 C1195 296 1205 296 1220 296" data-edge="execute-response"></path>
+</svg>
+<button aria-label="Inspect request intake" class="workflow-node node-intake" data-node="intake" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"></path><path d="M8 9h8M8 13h5"></path></svg></span>
+<span class="node-copy"><small>Input</small><strong>Understand request</strong><em>Ready</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect planner" class="workflow-node node-planner" data-node="planner" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 4h14v16H5z"></path><path d="M8 8h8M8 12h5M8 16h7"></path></svg></span>
+<span class="node-copy"><small>Plan</small><strong>Plan work</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect customer and order lookup" class="workflow-node node-order" data-node="order" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h16v12H4z"></path><path d="M8 7V5h8v2M8 12h8"></path></svg></span>
+<span class="node-copy"><small>Data</small><strong>Retrieve order</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect policy engine" class="workflow-node node-policy" data-node="policy" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.7 8.2 7 10 4.3-1.8 7-5.5 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-5"></path></svg></span>
+<span class="node-copy"><small>Policy</small><strong>Check eligibility</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect condition evidence analysis" class="workflow-node node-condition" data-node="condition" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m4 17 4-5 4 3 3-4 5 6H4Z"></path><path d="M8 8h.01"></path><path d="M4 5h16v14H4z"></path></svg></span>
+<span class="node-copy"><small>Evidence</small><strong>Assess condition</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect fraud and abuse risk" class="workflow-node node-risk" data-node="risk" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"></path><path d="M12 7v5l3 2M16 4h5v5"></path></svg></span>
+<span class="node-copy"><small>Risk</small><strong>Review risk</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect inventory and refund route" class="workflow-node node-logistics" data-node="logistics" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 7h12v10H3zM15 10h3l3 3v4h-6z"></path><path d="M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"></path></svg></span>
+<span class="node-copy"><small>Fulfilment</small><strong>Check return route</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect decision synthesis" class="workflow-node node-synthesis" data-node="synthesis" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"></path><path d="M8 5h11v11"></path></svg></span>
+<span class="node-copy"><small>Decision</small><strong>Recommend action</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect evaluation and guardrails" class="workflow-node node-verification" data-node="verification" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 12 9 17 20 6"></path><path d="M4 6h8M4 18h5"></path></svg></span>
+<span class="node-copy"><small>Control</small><strong>Verify decision</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect human approval" class="workflow-node node-review" data-node="review" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="m17 11 2 2 3-4"></path></svg></span>
+<span class="node-copy"><small>Review</small><strong>Review exception</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect return execution" class="workflow-node node-execute" data-node="execute" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 7 9 18l-5-5"></path><path d="M16 3h5v5"></path></svg></span>
+<span class="node-copy"><small>Action</small><strong>Execute resolution</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<button aria-label="Inspect customer response" class="workflow-node node-response" data-node="response" type="button">
+<span class="node-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"></path><path d="M8 9h8M8 13h5"></path></svg></span>
+<span class="node-copy"><small>Record</small><strong>Notify and record</strong><em>Waiting</em></span>
+<span aria-hidden="true" class="node-state"></span>
+</button>
+<div aria-hidden="true" class="lane-label lane-specialists">Evidence and operational checks</div>
+<div aria-hidden="true" class="lane-label lane-controls">Independent verification and approval</div>
+</div>
+</div>
+</div>
+</section>
+<aside aria-labelledby="inspector-title" class="inspector-panel">
+<div class="panel-heading">
+<div>
+<span>03</span>
+<h3 id="inspector-title">Step details</h3>
+</div>
+<span class="inspector-state" id="inspector-state">Selected</span>
+</div>
+<div class="inspector-content" id="inspector-content">
+<div aria-hidden="true" class="inspector-icon" id="inspector-icon">
+<svg viewbox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"></path><path d="M8 9h8M8 13h5"></path></svg>
+</div>
+<p class="inspector-type" id="inspector-type">Input control</p>
+<h4 id="inspector-name">Understand request</h4>
+<p class="inspector-description" id="inspector-description">Normalises the customer request, verifies identity, classifies decision impact, and establishes what evidence and approvals are required.</p>
+<div class="inspector-block">
+<span>Receives</span>
+<div class="inspector-tags" id="inspector-inputs">
+<em>Customer message</em><em>Identity token</em><em>Attachments</em>
+</div>
+</div>
+<div class="inspector-block">
+<span>Produces</span>
+<p id="inspector-output">Structured return intent, verified customer context, evidence requirements, and decision class.</p>
+</div>
+<div class="inspector-block inspector-control-block">
+<span>Production control</span>
+<p id="inspector-control">Rejects unsupported order references and prevents the workflow from accessing records outside the authenticated customer account.</p>
+</div>
+<div class="human-decision" hidden="" id="human-decision">
+<div class="decision-alert">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 8v5M12 17h.01"></path><path d="M10.3 3.7 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"></path></svg>
+<div><strong>Review required</strong><span id="human-decision-reason">Policy exception exceeds the autonomous approval threshold.</span></div>
+</div>
+<label for="review-note">Reviewer note</label>
+<textarea id="review-note" rows="3">Defect evidence is consistent with a manufacturing fault. Approve the policy exception and refund after carrier scan.</textarea>
+<div class="decision-actions">
+<button class="decision-approve" id="approve-button" type="button">Approve</button>
+<button class="decision-secondary" id="evidence-button" type="button">Request evidence</button>
+<button class="decision-secondary" id="decline-button" type="button">Decline</button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<div aria-label="Simulated workflow telemetry" class="telemetry-strip">
+<div class="telemetry-label">
+<span>Run summary</span>
+<small>Simulated operational measures</small>
+</div>
+<dl class="telemetry-grid">
+<div><dt>Elapsed</dt><dd id="metric-elapsed">0.0s</dd></div>
+<div><dt>Model calls</dt><dd id="metric-model">0</dd></div>
+<div><dt>Tool calls</dt><dd id="metric-tool">0</dd></div>
+<div><dt>Policy checks</dt><dd id="metric-policy">0</dd></div>
+<div><dt>Evidence coverage</dt><dd id="metric-evidence">0%</dd></div>
+<div><dt>Est. cost</dt><dd id="metric-cost">$0.000</dd></div>
+<div><dt>Confidence</dt><dd id="metric-confidence">—</dd></div>
+</dl>
+</div>
+<div class="operations-row">
+<section aria-labelledby="event-title" class="event-panel">
+<div class="event-heading">
+<div>
+<span aria-hidden="true" class="event-pulse"></span>
+<h3 id="event-title">Activity log</h3>
+</div>
+<button id="clear-log-button" type="button">Clear</button>
+</div>
+<ol aria-live="polite" class="event-log" id="event-log">
+<li class="event-empty">Run the workflow to inspect tool calls, policy decisions, evaluation results, retries, and audit events.</li>
+</ol>
+</section>
+<section aria-labelledby="result-title" class="result-panel" id="result-panel">
+<div class="result-placeholder" id="result-placeholder">
+<span aria-hidden="true" class="result-placeholder-icon">
+<svg viewbox="0 0 24 24"><path d="M5 4h14v16H5z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+</span>
+<h3 id="result-title">Resolution will appear here</h3>
+<p>The final answer is released only after evidence, policy, risk, and approval controls have completed.</p>
+</div>
+<div class="result-content" hidden="" id="result-content">
+<div class="result-topline">
+<span id="result-status-badge">Approved with exception</span>
+<span id="result-audit-id">Audit —</span>
+</div>
+<h3 id="result-heading">Return approved</h3>
+<p id="result-summary">A prepaid return has been created. Refund to the original payment method will be initiated after the first carrier scan.</p>
+<div class="result-grid">
+<div><span>Customer action</span><strong id="result-action">Use the QR code at any partner drop-off point</strong></div>
+<div><span>Financial action</span><strong id="result-finance">AUD 189 refund after carrier scan</strong></div>
+<div><span>Operational owner</span><strong id="result-owner">Returns operations · APAC</strong></div>
+<div><span>Confidence</span><strong id="result-confidence">93% · human approved</strong></div>
+</div>
+<div class="result-evidence">
+<span>Evidence used</span>
+<ul id="result-evidence-list">
+<li>Order RT-48291 and delivery event</li>
+<li>Defect exception policy v4.2</li>
+<li>Two customer-supplied images</li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="architecture-title" class="sim-section" id="architecture">
+<div class="sim-shell sim-section-grid">
+<div class="sim-section-heading">
+<p class="sim-section-number">01</p>
+<p class="section-label">Architecture</p>
+<h2 id="architecture-title">Use judgment where interpretation helps. Keep critical controls predictable.</h2>
+</div>
+<div class="sim-section-body">
+<p class="sim-section-lede">Identity, permissions, policy enforcement, payment execution, and audit should be predictable and testable. Model reasoning is reserved for planning, interpreting evidence, combining signals, and drafting a customer-safe explanation.</p>
+<div class="architecture-list">
+<article><span>Reasoning</span><h3>Plan and interpret</h3><p>Break down the request, assess condition evidence, combine signals, and recommend an action using structured outputs.</p></article>
+<article><span>Enterprise tools</span><h3>Retrieve and act</h3><p>Access order history, policy versions, customer context, inventory, carrier options, and payment capabilities with least privilege.</p></article>
+<article><span>Controls</span><h3>Verify and constrain</h3><p>Check evidence coverage, policy compliance, sensitive data, approval thresholds, and execution preconditions independently.</p></article>
+<article><span>Operations</span><h3>Observe and recover</h3><p>Track latency, cost, retries, human decisions, customer outcomes, fallbacks, and post-decision reversals.</p></article>
+</div>
+<aside class="architecture-note">
+<strong>Design choice</strong>
+<p>More agents do not automatically create a better system. Additional components add latency, cost, debugging complexity, and failure surface. This workflow separates responsibilities only where the separation improves control or independent verification.</p>
+</aside>
+</div>
+</div>
+</section>
+<section aria-labelledby="evaluation-title" class="sim-section sim-section-tinted" id="evaluation">
+<div class="sim-shell sim-section-grid">
+<div class="sim-section-heading">
+<p class="sim-section-number">02</p>
+<p class="section-label">Evaluation</p>
+<h2 id="evaluation-title">A good answer is not enough. The decision has to be safe.</h2>
+</div>
+<div class="sim-section-body">
+<p class="sim-section-lede">A clothing return can involve identity, order history, item condition, policy exceptions, fraud controls, inventory, carrier options, payment rails, and customer communication. Readiness should be measured across the whole process.</p>
+<div aria-label="Illustrative production evaluation thresholds" class="evaluation-table" role="table">
+<div class="evaluation-row evaluation-header" role="row">
+<span role="columnheader">Measure</span><span role="columnheader">Why it matters</span><span role="columnheader">Illustrative threshold</span>
+</div>
+<div class="evaluation-row" role="row">
+<strong role="cell">Policy decision accuracy</strong><span role="cell">Prevents invalid approvals and inconsistent treatment.</span><em role="cell">≥ 99% on adjudicated test set</em>
+</div>
+<div class="evaluation-row" role="row">
+<strong role="cell">Correct escalation</strong><span role="cell">Ensures exceptions and high-impact cases reach a person.</span><em role="cell">100% for mandatory-review cases</em>
+</div>
+<div class="evaluation-row" role="row">
+<strong role="cell">Evidence-grounded claims</strong><span role="cell">Prevents fabricated order, policy, or refund statements.</span><em role="cell">100% for material claims</em>
+</div>
+<div class="evaluation-row" role="row">
+<strong role="cell">Execution integrity</strong><span role="cell">Avoids duplicate labels, refunds, or conflicting actions.</span><em role="cell">Exactly-once semantics</em>
+</div>
+<div class="evaluation-row" role="row">
+<strong role="cell">Customer resolution</strong><span role="cell">Measures whether orchestration improves the real process.</span><em role="cell">Track by scenario and cohort</em>
+</div>
+<div class="evaluation-row" role="row">
+<strong role="cell">End-to-end latency</strong><span role="cell">Balances customer experience with evidence and control depth.</span><em role="cell">p95 within channel SLA</em>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="sim-close-title" class="sim-close">
+<div class="sim-shell sim-close-grid">
+<div>
+<p class="section-label section-label-light">Deployment thinking in practice</p>
+<h2 id="sim-close-title">Start with the business process, not the number of agents.</h2>
+</div>
+<div>
+<p>The simulation is intentionally inspectable. It makes the workflow, controls, failure paths, and human decisions visible before any live model integration is introduced.</p>
+<div class="sim-close-links">
+<a href="../case-studies/production-saas-transformation/">Read the production case study <span aria-hidden="true">→</span></a>
+<a href="mailto:bhavya.jadeja.ai@gmail.com?subject=Enterprise%20Agent%20Deployment%20Simulator">Discuss the design <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="sim-shell footer-shell">
+<p>© <span id="year">2026</span> Bhavya Jadeja</p>
+<p>Enterprise Agent Deployment Simulator</p>
+<a href="#simulator">Back to workflow <span aria-hidden="true">↑</span></a>
+</div>
+</footer>
+<script defer="" src="../script.js"></script>
+<script defer="" src="simulator.js"></script>
 </body>
 </html>

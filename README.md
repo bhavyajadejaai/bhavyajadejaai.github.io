@@ -1,13 +1,29 @@
-# Bhavya Jadeja — Portfolio, Case Study, and Agent Simulator
+# Bhavya Jadeja — Portfolio
 
-A responsive GitHub Pages portfolio built with plain HTML, CSS, and JavaScript. It requires no framework, build process, database, or paid hosting.
+A warm, understated personal portfolio built with plain HTML, CSS, and JavaScript for GitHub Pages.
 
-This release adds two connected proof points:
+The site contains two connected proof points:
 
-1. **An anonymised production SaaS transformation case study** showing solution design and delivery across three SaaS platforms, two middleware services, product APIs, UAT, automated data migration, change management, phased rollout, training, and post-go-live support.
-2. **The Enterprise Agent Deployment Simulator**, a deterministic retail-returns workflow demonstrating evidence retrieval, policy controls, risk review, independent verification, conditional human approval, safe execution, and auditability.
+1. **An anonymised production SaaS transformation case study** covering discovery, three SaaS products, two middleware services, product APIs, UAT, automated data migration, change management, phased rollout, training, and post-go-live support.
+2. **The Enterprise Agent Deployment Simulator**, a deterministic retail-returns workflow covering evidence retrieval, policy controls, risk, human review, safe execution, failure recovery, and auditability.
 
-The client name, program type, product names, dates, and implementation-specific details in the SaaS case study are intentionally withheld. Published figures are rounded.
+The public case study withholds the client name, program type, product names, dates, and implementation-specific details. Published figures are rounded.
+
+## Design direction
+
+This release deliberately avoids the visual patterns common to generic AI-product sites:
+
+- No neon gradients, glows, decorative grids, or floating glass cards
+- No oversized dashboard language on the portfolio homepage
+- No external font service or UI framework
+- Warm ivory, clay, and forest colours
+- Native system typography with a classic editorial serif
+- Modest type sizes, simple rules, and generous whitespace
+- Business language instead of unnecessary “agentic” terminology
+- Colour reserved for meaning, particularly inside the simulator
+- Quiet, accessible interaction rather than decorative animation
+
+The homepage reads as a personal professional site. The case study reads as an editorial project record. The simulator reads as a calm operations workspace.
 
 ## Site structure
 
@@ -24,6 +40,8 @@ The client name, program type, product names, dates, and implementation-specific
 │   ├── bhavya-jadeja-profile.jpg
 │   ├── bhavya-jadeja-profile.webp
 │   ├── bhavya-jadeja-social-card.png
+│   ├── project-case-study.png
+│   ├── project-simulator.png
 │   ├── favicon.svg
 │   └── apple-touch-icon.png
 ├── case-studies/
@@ -40,27 +58,29 @@ The client name, program type, product names, dates, and implementation-specific
         └── evaluation-rubric.md
 ```
 
-## Update an existing live portfolio
+## Update the existing live site
 
-Use the smaller update package and upload or replace these **five top-level items** in the root of your GitHub Pages repository:
+Use the smaller update package and upload or replace these **seven top-level items** in the root of the GitHub Pages repository:
 
 ```text
 index.html
 styles.css
+404.html
+site.webmanifest
 README.md
 simulator/
 case-studies/
 ```
 
-Keep both folders intact. Do not upload the ZIP file or the outer update-package folder.
+Keep both folders intact. Do not upload the ZIP file or the outer extracted folder.
 
-Commit message:
+Suggested commit message:
 
 ```text
-Add production case study and clean simulator UI
+Refine portfolio with a warm human design
 ```
 
-After GitHub Pages finishes deploying, the public routes will be:
+After GitHub Pages finishes deploying, check:
 
 ```text
 https://YOUR-USERNAME.github.io/
@@ -68,7 +88,7 @@ https://YOUR-USERNAME.github.io/simulator/
 https://YOUR-USERNAME.github.io/case-studies/production-saas-transformation/
 ```
 
-A hard refresh may be required after deployment:
+A hard refresh may be required:
 
 ```text
 Windows: Ctrl + F5
@@ -83,25 +103,11 @@ Mac: Command + Shift + R
 4. Under **Build and deployment**, choose **Deploy from a branch**.
 5. Select `main` and `/ (root)`, then save.
 
-## Design direction
-
-The simulator and case study use a restrained enterprise-product system:
-
-- Warm neutral canvas
-- Near-black text
-- One muted blue accent
-- Green, amber, and red only for operational states
-- Thin borders, limited shadow, and compact radii
-- Operational labels rather than decorative “AI” terminology
-- Deliberate distinction between model reasoning, deterministic services, controls, and human decisions
-
-The dark portfolio remains editorial, while the linked work opens into a calmer light interface intended to resemble a real operations product rather than a concept dashboard.
-
 ## Simulator disclosure
 
-The current simulator is deterministic and frontend-only. It uses synthetic customers, orders, policies, events, and metrics. It does not call a live model, process real customer data, expose an API key, or require a backend.
+The simulator is deterministic and frontend-only. It uses synthetic customers, orders, policies, events, and metrics. It does not call a live model, process real customer data, expose an API key, or require a backend.
 
-This is intentional: it keeps the demonstration reliable and lets visitors inspect normal, exception, human-review, and failure-recovery paths. See [`simulator/README.md`](simulator/README.md) for architecture and evaluation details.
+See [`simulator/README.md`](simulator/README.md) for the workflow, architecture rationale, evaluation material, and production implementation considerations.
 
 ## Local preview
 

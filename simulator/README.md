@@ -2,7 +2,7 @@
 
 A deterministic, frontend-only simulation of a production-oriented retail clothing-returns workflow.
 
-Version 1.1 presents the workflow as a restrained enterprise operations console rather than a decorative AI diagram. Visible labels use business-process language, while the architecture material explains where model reasoning, deterministic services, enterprise tools, policy controls, and human judgment belong.
+Version 1.2 presents the workflow as a restrained enterprise operations console rather than a decorative AI diagram. Visible labels use business-process language, while the architecture material explains where model reasoning, deterministic services, enterprise tools, policy controls, and human judgment belong.
 
 ## Design objective
 

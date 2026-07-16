@@ -1,328 +1,281 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f4f3ef">
-
-  <title>Production SaaS Transformation Case Study — Bhavya Jadeja</title>
-  <meta name="description" content="An anonymised case study of a three-platform production SaaS transformation spanning solution design, APIs, UAT, automated data migration, change management, rollout, and go-live support.">
-  <meta name="author" content="Bhavya Jadeja">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Production SaaS Transformation Case Study — Bhavya Jadeja">
-  <meta property="og:description" content="How a fragmented public-sector process became a governed, integrated operating model across three SaaS platforms.">
-  <meta property="og:image" content="../../assets/bhavya-jadeja-social-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css">
-  <link rel="stylesheet" href="case-study.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="#f6f0e7" name="theme-color"/>
+<title>Production SaaS Transformation Case Study — Bhavya Jadeja</title>
+<meta content="An anonymised case study of a three-platform production SaaS transformation spanning solution design, APIs, UAT, automated data migration, change management, rollout, and go-live support." name="description"/>
+<meta content="Bhavya Jadeja" name="author"/>
+<meta content="article" property="og:type"/>
+<meta content="Production SaaS Transformation Case Study — Bhavya Jadeja" property="og:title"/>
+<meta content="How three SaaS products became one governed operating process in a live public-sector environment." property="og:description"/>
+<meta content="../../assets/bhavya-jadeja-social-card.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="../../styles.css" rel="stylesheet"/>
+<link href="case-study.css" rel="stylesheet"/>
 </head>
 <body class="case-page">
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <header class="site-header" id="site-header">
-    <nav class="nav-shell" aria-label="Primary navigation">
-      <a class="brand" href="../../" aria-label="Bhavya Jadeja portfolio home">
-        <span class="brand-mark" aria-hidden="true">BJ</span>
-        <span class="brand-name">Bhavya Jadeja</span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-        <span class="sr-only">Toggle navigation</span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <div class="nav-links" id="nav-links">
-        <a href="#overview">Overview</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#delivery">Delivery</a>
-        <a href="#outcomes">Outcomes</a>
-        <a href="../../simulator/">Agent simulator</a>
-        <a class="nav-contact" href="../../#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main-content">
-    <section class="case-hero" aria-labelledby="case-title">
-      <div class="case-shell">
-        <div class="case-breadcrumb" data-reveal>
-          <a href="../../">Portfolio</a>
-          <span aria-hidden="true">/</span>
-          <span>Production case study</span>
-        </div>
-
-        <div class="case-hero-grid">
-          <div data-reveal>
-            <p class="case-label">Anonymised production SaaS transformation</p>
-            <h1 id="case-title">Replacing fragmented processes with a governed three-platform operating model.</h1>
-          </div>
-          <div class="case-hero-summary" data-reveal data-delay="100">
-            <p>I designed and led a phased transformation spanning project management, industry collaboration, ERP, two middleware services, product APIs, UAT, automated data migration, change management, training, and post-go-live support.</p>
-            <div class="case-confidentiality" role="note">
-              <strong>Confidentiality</strong>
-              <span>The client, program type, product names, dates, and implementation-specific details are intentionally withheld. Figures are rounded.</span>
-            </div>
-          </div>
-        </div>
-
-        <dl class="case-metrics" data-reveal data-delay="150">
-          <div><dt>Enterprise context</dt><dd>10,000+ users</dd></div>
-          <div><dt>Portfolio data represented</dt><dd>c. A$7B</dd></div>
-          <div><dt>Invoice value supported</dt><dd>A$120M</dd></div>
-          <div><dt>Users trained</dt><dd>500+</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="case-section" id="overview" aria-labelledby="overview-title">
-      <div class="case-shell case-two-column">
-        <div class="case-section-intro" data-reveal>
-          <p class="case-index">01 · Context</p>
-          <h2 id="overview-title">A live operating environment constrained by paper, legacy software, and inconsistent controls.</h2>
-        </div>
-        <div class="case-prose" data-reveal data-delay="80">
-          <p>A large Australian public-sector organisation was coordinating a high-value delivery program through fragmented, paper-based processes and ageing software. Teams followed different workflows, information moved slowly, and the existing environment did not consistently prevent invoice payments from exceeding approved contract values.</p>
-          <p>The required solution needed to reflect how the organisation actually worked while enforcing the policies that governed approvals, commitments, invoices, and payment. It also had to operate across multiple business units, integrate several SaaS products, preserve historical information, and support a phased transition into production.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section case-section-muted" aria-labelledby="mandate-title">
-      <div class="case-shell">
-        <div class="case-section-intro compact" data-reveal>
-          <p class="case-index">02 · My mandate</p>
-          <h2 id="mandate-title">I owned the solution from discovery through stabilisation.</h2>
-        </div>
-
-        <div class="mandate-grid">
-          <article data-reveal>
-            <h3>What I personally owned</h3>
-            <ul class="case-list">
-              <li>Discovery sessions and current-state process mapping</li>
-              <li>Target solution design across three SaaS products</li>
-              <li>Proof of concept and design validation</li>
-              <li>Functional build direction and API information flows</li>
-              <li>UAT leadership and design/build remediation</li>
-              <li>Automated historical data migration into three systems</li>
-              <li>Documentation, change management, and end-user training</li>
-              <li>Phased rollout and post-go-live support</li>
-            </ul>
-          </article>
-
-          <article data-reveal data-delay="80">
-            <h3>How the team worked</h3>
-            <p>I designed the integrated solution and owned the functional delivery. Technical consultants implemented the middleware and product API integrations under the agreed architecture and information-flow design.</p>
-            <p>The stakeholder group extended from senior public-sector executives and transformation leadership to system consultants, technical consultants, project management, and sponsorship on the delivery side.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section" id="architecture" aria-labelledby="architecture-title">
-      <div class="case-shell">
-        <div class="case-section-intro compact" data-reveal>
-          <p class="case-index">03 · Solution architecture</p>
-          <h2 id="architecture-title">Three SaaS products, two middleware services, and one controlled information model.</h2>
-          <p>The architecture below is a deliberately generic reconstruction. It shows the responsibilities and control points without exposing client or product details.</p>
-        </div>
-
-        <div class="architecture-figure" data-reveal data-delay="80">
-          <svg viewBox="0 0 1200 760" role="img" aria-labelledby="arch-title arch-desc">
-            <title id="arch-title">Anonymised three-platform SaaS solution architecture</title>
-            <desc id="arch-desc">Business users access project management, collaboration, and ERP platforms connected through two middleware services and APIs. Historical records are migrated into all three platforms. Contract and invoice policy controls prevent payments beyond approved values.</desc>
-            <defs>
-              <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
-                <path d="M0,0 L10,5 L0,10 z" fill="#6a6e72"></path>
-              </marker>
-              <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
-                <path d="M0,0 L10,5 L0,10 z" fill="#245b80"></path>
-              </marker>
-            </defs>
-
-            <text x="40" y="42" class="arch-eyebrow">USERS AND OPERATING PROCESS</text>
-            <rect x="40" y="66" width="1120" height="88" rx="10" class="arch-box arch-box-neutral"></rect>
-            <text x="74" y="101" class="arch-title">Program teams · Finance · Governance · External delivery partners</text>
-            <text x="74" y="127" class="arch-body">Standardised workflows, approvals, contract controls, collaboration, invoicing, reporting, and audit.</text>
-
-            <line x1="255" y1="154" x2="255" y2="216" class="arch-line" marker-end="url(#arrow)"></line>
-            <line x1="600" y1="154" x2="600" y2="216" class="arch-line" marker-end="url(#arrow)"></line>
-            <line x1="945" y1="154" x2="945" y2="216" class="arch-line" marker-end="url(#arrow)"></line>
-
-            <text x="40" y="202" class="arch-eyebrow">SAAS APPLICATION LAYER</text>
-            <rect x="40" y="228" width="310" height="132" rx="10" class="arch-box arch-box-app"></rect>
-            <text x="70" y="266" class="arch-kicker">SAAS 01</text>
-            <text x="70" y="297" class="arch-title">Project management</text>
-            <text x="70" y="325" class="arch-body">Projects · budgets · schedules · approvals</text>
-
-            <rect x="445" y="228" width="310" height="132" rx="10" class="arch-box arch-box-app"></rect>
-            <text x="475" y="266" class="arch-kicker">SAAS 02</text>
-            <text x="475" y="297" class="arch-title">Industry collaboration</text>
-            <text x="475" y="325" class="arch-body">Contracts · submissions · partner workflows</text>
-
-            <rect x="850" y="228" width="310" height="132" rx="10" class="arch-box arch-box-app"></rect>
-            <text x="880" y="266" class="arch-kicker">SAAS 03</text>
-            <text x="880" y="297" class="arch-title">ERP and finance</text>
-            <text x="880" y="325" class="arch-body">Commitments · invoices · payments · reporting</text>
-
-            <text x="40" y="416" class="arch-eyebrow">INTEGRATION AND CONTROL LAYER</text>
-            <rect x="150" y="442" width="390" height="112" rx="10" class="arch-box arch-box-integration"></rect>
-            <text x="180" y="480" class="arch-kicker">MIDDLEWARE 01</text>
-            <text x="180" y="511" class="arch-title">Process orchestration</text>
-            <text x="180" y="537" class="arch-body">API routing · workflow events · release controls</text>
-
-            <rect x="660" y="442" width="390" height="112" rx="10" class="arch-box arch-box-integration"></rect>
-            <text x="690" y="480" class="arch-kicker">MIDDLEWARE 02</text>
-            <text x="690" y="511" class="arch-title">Data synchronisation</text>
-            <text x="690" y="537" class="arch-body">Transformation · reconciliation · scheduled exchange</text>
-
-            <path d="M195 360 C195 405 250 405 280 442" class="arch-line arch-line-blue" marker-end="url(#arrowBlue)"></path>
-            <path d="M600 360 L450 442" class="arch-line arch-line-blue" marker-end="url(#arrowBlue)"></path>
-            <path d="M1005 360 C1005 405 950 405 920 442" class="arch-line arch-line-blue" marker-end="url(#arrowBlue)"></path>
-            <path d="M600 360 L760 442" class="arch-line arch-line-blue" marker-end="url(#arrowBlue)"></path>
-            <text x="550" y="401" class="arch-note">Product APIs and versioned messages</text>
-
-            <text x="40" y="610" class="arch-eyebrow">MIGRATION AND POLICY CONTROL</text>
-            <rect x="40" y="636" width="430" height="88" rx="10" class="arch-box arch-box-neutral"></rect>
-            <text x="70" y="672" class="arch-title">Historical system → automated migration</text>
-            <text x="70" y="698" class="arch-body">Extract · transform · load · reconcile across all three platforms</text>
-
-            <rect x="535" y="612" width="625" height="112" rx="10" class="arch-box arch-box-control"></rect>
-            <text x="565" y="649" class="arch-kicker">FINANCIAL CONTROL</text>
-            <text x="565" y="680" class="arch-title">Approved contract value → invoice validation → ERP payment</text>
-            <text x="565" y="706" class="arch-body">Invoices above the remaining approved value are blocked and routed for exception review.</text>
-
-            <path d="M470 680 L535 680" class="arch-line" marker-end="url(#arrow)"></path>
-          </svg>
-        </div>
-
-        <div class="decision-grid">
-          <article data-reveal>
-            <span>01</span>
-            <h3>One source for each business fact</h3>
-            <p>Project, contract, invoice, and payment information had clearly assigned systems of record so duplicate or conflicting updates could be reconciled.</p>
-          </article>
-          <article data-reveal data-delay="70">
-            <span>02</span>
-            <h3>Policy enforced in the workflow</h3>
-            <p>Invoice progression was validated against the approved contract position rather than relying on users to identify an overrun manually.</p>
-          </article>
-          <article data-reveal data-delay="140">
-            <span>03</span>
-            <h3>API changes treated as release risk</h3>
-            <p>Integration dependencies and API releases were managed as production changes, with coordinated testing and remediation across systems.</p>
-          </article>
-          <article data-reveal data-delay="210">
-            <span>04</span>
-            <h3>Migration designed as a reconciled product</h3>
-            <p>The historical-data move was automated, repeatable, and validated across the three target platforms rather than treated as a one-off upload.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section case-section-muted" id="delivery" aria-labelledby="delivery-title">
-      <div class="case-shell">
-        <div class="case-section-intro compact" data-reveal>
-          <p class="case-index">04 · Delivery</p>
-          <h2 id="delivery-title">A phased route from discovery to stable production.</h2>
-        </div>
-
-        <ol class="delivery-timeline">
-          <li data-reveal><span>01</span><div><h3>Discover</h3><p>Ran stakeholder sessions, mapped fragmented processes, identified policy constraints, and clarified the operational problem.</p></div></li>
-          <li data-reveal><span>02</span><div><h3>Design</h3><p>Mapped the target process across three SaaS products and defined system responsibilities, information flows, controls, and integration points.</p></div></li>
-          <li data-reveal><span>03</span><div><h3>Prove</h3><p>Led a proof of concept to validate the critical workflow, policy alignment, and cross-platform design before full build.</p></div></li>
-          <li data-reveal><span>04</span><div><h3>Build and integrate</h3><p>Directed the functional build while technical team members implemented product API and middleware integrations.</p></div></li>
-          <li data-reveal><span>05</span><div><h3>Test and adapt</h3><p>Led UAT with the client, converted findings into design and build changes, and controlled changing requirements and scope.</p></div></li>
-          <li data-reveal><span>06</span><div><h3>Migrate</h3><p>Led an automated migration from one historical system into three production platforms with validation and reconciliation.</p></div></li>
-          <li data-reveal><span>07</span><div><h3>Prepare and roll out</h3><p>Produced documentation, trained more than 500 users, and sequenced rollout by business unit, data complexity, and operational urgency.</p></div></li>
-          <li data-reveal><span>08</span><div><h3>Stabilise</h3><p>Led post-go-live support, managed cross-system issues, and helped the client transition from implementation into sustained operation.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="case-section" id="outcomes" aria-labelledby="outcomes-title">
-      <div class="case-shell">
-        <div class="case-section-intro compact" data-reveal>
-          <p class="case-index">05 · Outcomes</p>
-          <h2 id="outcomes-title">A production operating model aligned to both process and policy.</h2>
-        </div>
-
-        <div class="outcome-grid">
-          <article data-reveal>
-            <strong>c. A$7B</strong>
-            <span>in portfolio value represented by historical records migrated from one legacy environment into three SaaS platforms.</span>
-          </article>
-          <article data-reveal data-delay="70">
-            <strong>A$120M</strong>
-            <span>in contractor invoice value supported through the production solution.</span>
-          </article>
-          <article data-reveal data-delay="140">
-            <strong>500+</strong>
-            <span>end users prepared through documentation, role-based training, and change support.</span>
-          </article>
-          <article data-reveal data-delay="210">
-            <strong>3 + 2</strong>
-            <span>SaaS products and middleware services integrated into a coordinated process.</span>
-          </article>
-        </div>
-
-        <div class="outcome-narrative" data-reveal>
-          <div>
-            <p class="case-index">Control outcome</p>
-            <h3>Payment could no longer progress as an isolated finance event.</h3>
-          </div>
-          <p>The design connected approved contract values, invoice submissions, policy rules, and ERP payment processing. When an invoice exceeded the remaining approved position, the workflow could stop progression and route the case for controlled exception handling.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section case-ai-bridge" aria-labelledby="bridge-title">
-      <div class="case-shell case-two-column">
-        <div class="case-section-intro" data-reveal>
-          <p class="case-index">06 · Relevance to AI deployment</p>
-          <h2 id="bridge-title">This was a SaaS transformation—not an AI deployment.</h2>
-        </div>
-        <div class="case-prose" data-reveal data-delay="80">
-          <p>Its relevance is the production discipline it demonstrates: clear systems of record, bounded automation, policy embedded in workflow, controlled APIs, reconciled data, phased rollout, stakeholder alignment, change management, training, and accountable support after go-live.</p>
-          <p>Agent systems introduce probabilistic behaviour, evaluation, model risk, and new forms of human oversight. They still have to operate inside the same enterprise realities. This is the foundation I bring to AI deployment work.</p>
-          <a class="case-inline-link" href="../../simulator/">See that discipline applied to an agent workflow <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-cta">
-      <div class="case-shell case-cta-inner" data-reveal>
-        <div>
-          <p class="case-label">Enterprise AI deployment</p>
-          <h2>Production experience is most valuable when it changes how the next system is designed.</h2>
-        </div>
-        <div class="case-cta-actions">
-          <a class="case-button case-button-primary" href="mailto:bhavya.jadeja.ai@gmail.com?subject=Enterprise%20AI%20deployment%20opportunity">Discuss a role</a>
-          <a class="case-button" href="../../">Return to portfolio</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="case-shell footer-shell">
-      <p>© <span id="year">2026</span> Bhavya Jadeja</p>
-      <p>Anonymised production SaaS case study</p>
-      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
-
-  <script src="../../script.js" defer></script>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header" id="site-header">
+<nav aria-label="Primary navigation" class="nav-shell">
+<a aria-label="Bhavya Jadeja portfolio home" class="brand" href="../../">
+<span class="brand-name">Bhavya Jadeja</span>
+<span class="brand-role">Enterprise deployment strategist</span>
+</a>
+<button aria-controls="nav-links" aria-expanded="false" class="nav-toggle" type="button">
+<span class="sr-only">Toggle navigation</span>
+<span></span>
+<span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<a href="#overview">Overview</a>
+<a href="#architecture">Architecture</a>
+<a href="#delivery">Delivery</a>
+<a href="#outcomes">Outcomes</a>
+<a href="../../simulator/">Simulator</a>
+<a class="nav-contact" href="../../#contact">Contact</a>
+</div>
+</nav>
+</header>
+<main id="main-content">
+<section aria-labelledby="case-title" class="case-hero">
+<div class="case-shell">
+<p class="case-breadcrumb"><a href="../../">Portfolio</a><span aria-hidden="true">/</span><span>Production case study</span></p>
+<div class="case-hero-grid">
+<div>
+<p class="case-label">Production case study · Victoria, Australia</p>
+<h1 id="case-title">How three SaaS products became one controlled operating process.</h1>
+</div>
+<div class="case-hero-summary">
+<p>I designed and led a phased transformation across project management, industry collaboration, ERP, two middleware services, product APIs, UAT, automated data migration, training, rollout, and post-go-live support.</p>
+<p class="confidentiality-note"><strong>Confidentiality note.</strong> The client, program type, product names, dates, and implementation-specific details are withheld. Figures are rounded.</p>
+</div>
+</div>
+<dl aria-label="Case study scale" class="case-metrics">
+<div><dt>Enterprise environment</dt><dd>10,000+ users</dd></div>
+<div><dt>Portfolio value represented in migrated records</dt><dd>c. A$7B</dd></div>
+<div><dt>Contractor invoice value supported</dt><dd>A$120M</dd></div>
+<div><dt>Users trained</dt><dd>500+</dd></div>
+</dl>
+</div>
+</section>
+<article class="case-article">
+<section aria-labelledby="overview-title" class="case-section" id="overview">
+<div class="case-shell case-layout">
+<div class="case-section-heading">
+<p class="case-section-number">01</p>
+<p class="case-section-label">The situation</p>
+<h2 id="overview-title">A live environment held back by paper, ageing software, and inconsistent controls.</h2>
+</div>
+<div class="case-body">
+<p class="lead-paragraph">A large Australian public-sector organisation was coordinating a high-value delivery program through fragmented, paper-based processes and legacy software.</p>
+<p>Teams followed different workflows. Information moved slowly between functions. The existing environment did not reliably prevent invoice payments from progressing beyond approved contract values. The organisation needed a solution that reflected its actual operating processes while enforcing the policies governing approvals, commitments, invoices, and payment.</p>
+<p>The change also had to work across multiple business units, preserve historical information, integrate several SaaS products, and move into production in phases without losing operational control.</p>
+<dl class="case-brief">
+<div><dt>Client context</dt><dd>Australian public sector, operating in a construction and capital-delivery environment</dd></div>
+<div><dt>Starting point</dt><dd>Paper-based processes, fragmented hand-offs, and old software</dd></div>
+<div><dt>Core risk</dt><dd>Invoice progression was not consistently bounded by approved contract value</dd></div>
+<div><dt>Required outcome</dt><dd>A standardised, policy-aligned process across three production SaaS products</dd></div>
+</dl>
+</div>
+</div>
+</section>
+<section aria-labelledby="role-title" class="case-section case-section-tinted">
+<div class="case-shell case-layout">
+<div class="case-section-heading">
+<p class="case-section-number">02</p>
+<p class="case-section-label">My role</p>
+<h2 id="role-title">I owned the solution from discovery through stabilisation.</h2>
+</div>
+<div class="case-body">
+<div class="ownership-grid">
+<div>
+<h3>What I personally owned</h3>
+<ul>
+<li>Discovery sessions and current-state process mapping</li>
+<li>Target solution design across three SaaS products</li>
+<li>Proof of concept and design validation</li>
+<li>Functional build direction and API information flows</li>
+<li>UAT leadership and design/build remediation</li>
+<li>Automated historical data migration into three systems</li>
+<li>Documentation, change management, and end-user training</li>
+<li>Phased rollout and post-go-live support</li>
+</ul>
+</div>
+<div>
+<h3>How delivery responsibility was shared</h3>
+<p>I designed the integrated solution and owned the functional delivery. Technical consultants implemented the middleware and product API integrations under the agreed architecture and information-flow design.</p>
+<p>The stakeholder group ranged from ministerial and senior oversight roles to the client transformation team, system consultants, technical consultants, project management, and sponsorship on the delivery side.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="architecture-title" class="case-section" id="architecture">
+<div class="case-shell">
+<div class="case-layout case-layout-intro">
+<div class="case-section-heading">
+<p class="case-section-number">03</p>
+<p class="case-section-label">Solution architecture</p>
+<h2 id="architecture-title">Clear system responsibilities, controlled information flows, and policy built into the process.</h2>
+</div>
+<div class="case-body">
+<p class="lead-paragraph">The architecture combined three SaaS products, two middleware services, and product APIs. The diagram is a deliberately generic reconstruction that preserves the design logic without exposing client or product details.</p>
+</div>
+</div>
+<figure class="architecture-figure">
+<div class="architecture-scroll">
+<svg aria-labelledby="architecture-svg-title architecture-svg-desc" role="img" viewbox="0 0 1200 690">
+<title id="architecture-svg-title">Anonymised three-platform SaaS solution architecture</title>
+<desc id="architecture-svg-desc">Business users interact with project management, industry collaboration, and ERP platforms. Two middleware services coordinate workflows and synchronise data. Historical records are migrated into the target platforms. A financial control validates invoice value against approved contract value before payment.</desc>
+<defs>
+<marker id="case-arrow" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="4">
+<path d="M0 0 L8 4 L0 8 Z" fill="#736b61"></path>
+</marker>
+<marker id="case-arrow-accent" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="4">
+<path d="M0 0 L8 4 L0 8 Z" fill="#8b4a39"></path>
+</marker>
+</defs>
+<text class="arch-label" x="40" y="38">OPERATING TEAMS AND PARTNERS</text>
+<rect class="arch-box arch-box-wide" height="76" width="1120" x="40" y="56"></rect>
+<text class="arch-heading" x="72" y="88">Program teams · Finance · Governance · External delivery partners</text>
+<text class="arch-copy" x="72" y="112">Standardised workflows, approvals, contract controls, collaboration, invoicing, reporting, and audit</text>
+<path class="arch-line" d="M210 132 V184" marker-end="url(#case-arrow)"></path>
+<path class="arch-line" d="M600 132 V184" marker-end="url(#case-arrow)"></path>
+<path class="arch-line" d="M990 132 V184" marker-end="url(#case-arrow)"></path>
+<text class="arch-label" x="40" y="174">SAAS APPLICATIONS</text>
+<rect class="arch-box arch-box-app" height="116" width="340" x="40" y="196"></rect>
+<text class="arch-small" x="68" y="226">SAAS 01</text>
+<text class="arch-heading" x="68" y="256">Project management</text>
+<text class="arch-copy" x="68" y="283">Projects · budgets · schedules · approvals</text>
+<rect class="arch-box arch-box-app" height="116" width="340" x="430" y="196"></rect>
+<text class="arch-small" x="458" y="226">SAAS 02</text>
+<text class="arch-heading" x="458" y="256">Industry collaboration</text>
+<text class="arch-copy" x="458" y="283">Contracts · submissions · correspondence · records</text>
+<rect class="arch-box arch-box-app" height="116" width="340" x="820" y="196"></rect>
+<text class="arch-small" x="848" y="226">SAAS 03</text>
+<text class="arch-heading" x="848" y="256">ERP and finance</text>
+<text class="arch-copy" x="848" y="283">Commitments · invoices · payments · reporting</text>
+<text class="arch-label" x="40" y="366">INTEGRATION AND CONTROL</text>
+<rect class="arch-box arch-box-middleware" height="104" width="390" x="150" y="388"></rect>
+<text class="arch-small" x="178" y="418">MIDDLEWARE 01</text>
+<text class="arch-heading" x="178" y="448">Process orchestration</text>
+<text class="arch-copy" x="178" y="475">API routing · workflow events · release controls</text>
+<rect class="arch-box arch-box-middleware" height="104" width="390" x="660" y="388"></rect>
+<text class="arch-small" x="688" y="418">MIDDLEWARE 02</text>
+<text class="arch-heading" x="688" y="448">Data synchronisation</text>
+<text class="arch-copy" x="688" y="475">Transformation · reconciliation · scheduled exchange</text>
+<path class="arch-line arch-line-accent" d="M210 312 C210 350 255 350 300 388" marker-end="url(#case-arrow-accent)"></path>
+<path class="arch-line arch-line-accent" d="M600 312 L455 388" marker-end="url(#case-arrow-accent)"></path>
+<path class="arch-line arch-line-accent" d="M600 312 L755 388" marker-end="url(#case-arrow-accent)"></path>
+<path class="arch-line arch-line-accent" d="M990 312 C990 350 945 350 900 388" marker-end="url(#case-arrow-accent)"></path>
+<text class="arch-note" x="510" y="350">Product APIs and versioned messages</text>
+<text class="arch-label" x="40" y="550">MIGRATION AND POLICY CONTROL</text>
+<rect class="arch-box arch-box-wide" height="82" width="440" x="40" y="572"></rect>
+<text class="arch-heading" x="68" y="604">Historical system → automated migration</text>
+<text class="arch-copy" x="68" y="630">Extract · transform · load · reconcile across all three platforms</text>
+<rect class="arch-box arch-box-control" height="102" width="630" x="530" y="552"></rect>
+<text class="arch-small" x="558" y="582">FINANCIAL CONTROL</text>
+<text class="arch-heading" x="558" y="612">Approved contract value → invoice validation → ERP payment</text>
+<text class="arch-copy" x="558" y="638">Over-value invoices are blocked and routed for controlled exception review</text>
+<path class="arch-line" d="M480 613 H530" marker-end="url(#case-arrow)"></path>
+</svg>
+</div>
+<figcaption>Sanitised architecture showing system responsibilities, integration layers, migration, and the contract-to-payment control.</figcaption>
+</figure>
+<ol class="design-decisions">
+<li><span>01</span><div><h3>Assign a system of record</h3><p>Project, contract, invoice, and payment information had clear ownership so conflicting updates could be reconciled.</p></div></li>
+<li><span>02</span><div><h3>Put policy inside the workflow</h3><p>Invoice progression was validated against the approved contract position rather than relying on users to catch an overrun manually.</p></div></li>
+<li><span>03</span><div><h3>Treat API changes as production risk</h3><p>Integration dependencies and API releases were coordinated through testing, release management, and cross-system remediation.</p></div></li>
+<li><span>04</span><div><h3>Make migration repeatable</h3><p>The data move was automated, validated, and reconciled across all target systems instead of being treated as a one-off upload.</p></div></li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="delivery-title" class="case-section case-section-tinted" id="delivery">
+<div class="case-shell case-layout">
+<div class="case-section-heading">
+<p class="case-section-number">04</p>
+<p class="case-section-label">Delivery</p>
+<h2 id="delivery-title">A phased route from discovery to stable production.</h2>
+</div>
+<div class="case-body">
+<ol class="delivery-list">
+<li><span>01</span><div><h3>Discover</h3><p>Ran stakeholder sessions, mapped the fragmented process, and clarified policy and operational constraints.</p></div></li>
+<li><span>02</span><div><h3>Design</h3><p>Defined the target process, system responsibilities, information flows, controls, and integration points.</p></div></li>
+<li><span>03</span><div><h3>Prove</h3><p>Led a proof of concept to validate the critical workflow and cross-platform design before full build.</p></div></li>
+<li><span>04</span><div><h3>Build and integrate</h3><p>Directed the functional build while technical consultants implemented the middleware and product API integrations.</p></div></li>
+<li><span>05</span><div><h3>Test and adapt</h3><p>Led UAT with the client and turned findings into controlled design and build changes.</p></div></li>
+<li><span>06</span><div><h3>Migrate</h3><p>Led the automated move from one historical system into three production platforms with validation and reconciliation.</p></div></li>
+<li><span>07</span><div><h3>Prepare and roll out</h3><p>Produced documentation, trained more than 500 users, and sequenced rollout by business unit, data complexity, and urgency.</p></div></li>
+<li><span>08</span><div><h3>Stabilise</h3><p>Led post-go-live support, managed cross-system issues, and helped transition the solution into sustained operation.</p></div></li>
+</ol>
+</div>
+</div>
+</section>
+<section aria-labelledby="outcomes-title" class="case-section" id="outcomes">
+<div class="case-shell case-layout">
+<div class="case-section-heading">
+<p class="case-section-number">05</p>
+<p class="case-section-label">Outcomes</p>
+<h2 id="outcomes-title">A production operating model aligned to both process and policy.</h2>
+</div>
+<div class="case-body">
+<dl class="outcome-list">
+<div><dt>c. A$7B</dt><dd>Portfolio value represented by historical records migrated into the three SaaS platforms.</dd></div>
+<div><dt>A$120M</dt><dd>Contractor invoice value supported through the production solution.</dd></div>
+<div><dt>500+</dt><dd>End users prepared through documentation, role-based training, and change support.</dd></div>
+<div><dt>3 + 2</dt><dd>SaaS products and middleware services coordinated into one process.</dd></div>
+</dl>
+<blockquote class="case-callout">
+<p>Payment could no longer progress as an isolated finance event.</p>
+<footer>The design connected approved contract value, invoice submission, policy rules, and ERP payment. Over-value invoices could be stopped and routed for controlled review.</footer>
+</blockquote>
+</div>
+</div>
+</section>
+<section aria-labelledby="bridge-title" class="case-section bridge-section">
+<div class="case-shell case-layout">
+<div class="case-section-heading">
+<p class="case-section-number">06</p>
+<p class="case-section-label">Why it matters for AI deployment</p>
+<h2 id="bridge-title">This was a SaaS transformation—not an AI deployment.</h2>
+</div>
+<div class="case-body">
+<p class="lead-paragraph">Its relevance is the production discipline it demonstrates.</p>
+<p>Clear systems of record. Bounded automation. Policy embedded in workflow. Controlled APIs. Reconciled data. Phased rollout. Stakeholder alignment. Training. Accountable support after go-live.</p>
+<p>Agent systems add probabilistic behaviour, evaluation, model risk, and new forms of human oversight. They still have to operate inside the same enterprise realities. This is the foundation I bring to AI deployment work.</p>
+<a class="text-link" href="../../simulator/">See that discipline applied to an agent workflow <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+</article>
+<section aria-labelledby="case-cta-title" class="case-cta">
+<div class="case-shell case-cta-grid">
+<div>
+<p class="section-label section-label-light">Enterprise deployment</p>
+<h2 id="case-cta-title">Production experience should change how the next system is designed.</h2>
+</div>
+<div class="case-cta-actions">
+<a class="button case-button-light" href="mailto:bhavya.jadeja.ai@gmail.com?subject=Enterprise%20deployment%20opportunity">Discuss a role</a>
+<a class="case-back-link" href="../../">Return to portfolio <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="case-shell footer-shell">
+<p>© <span id="year">2026</span> Bhavya Jadeja</p>
+<p>Anonymised production case study</p>
+<a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+</div>
+</footer>
+<script defer="" src="../../script.js"></script>
 </body>
 </html>
