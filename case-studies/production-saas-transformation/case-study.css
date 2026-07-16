@@ -1100,3 +1100,68 @@
     gap: 3px;
   }
 }
+
+/* Editorial v5 refinements */
+.case-hero {
+  padding-top: 54px;
+}
+
+.case-hero h1 {
+  max-width: 800px;
+  font-size: clamp(3rem, 5.8vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.case-label,
+.case-section-label {
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.case-section {
+  padding: clamp(76px, 9vw, 112px) 0;
+}
+
+.case-section-heading h2 {
+  font-size: clamp(2.25rem, 4vw, 3.55rem);
+  line-height: 1.05;
+}
+
+.case-cta {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.case-cta .section-label-light,
+.case-button-light,
+.case-back-link {
+  color: var(--ink);
+}
+
+.case-button-light {
+  border-color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .case-hero h1 {
+    font-size: clamp(2.75rem, 13vw, 4rem);
+  }
+}
+
+.case-button-light {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.case-button-light:hover,
+.case-button-light:focus-visible {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: var(--surface);
+}
+
+.case-back-link:hover,
+.case-back-link:focus-visible {
+  color: var(--accent-dark);
+}

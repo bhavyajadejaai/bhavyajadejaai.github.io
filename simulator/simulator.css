@@ -2090,3 +2090,67 @@
     font-size: clamp(2rem, 10vw, 2.8rem);
   }
 }
+
+/* Editorial v5 refinements */
+.sim-hero {
+  padding: 76px 0 62px;
+}
+
+.sim-hero h1 {
+  max-width: 800px;
+  font-size: clamp(3rem, 5.8vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.sim-label {
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.workspace-heading h2 {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.sim-section-heading h2,
+.sim-close h2 {
+  font-size: clamp(2.2rem, 4vw, 3.45rem);
+}
+
+.sim-close {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.sim-close .section-label-light,
+.sim-close-links a {
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .sim-hero {
+    padding: 52px 0 48px;
+  }
+
+  .sim-hero h1 {
+    font-size: clamp(2.65rem, 13vw, 3.9rem);
+  }
+}
+
+.sim-close-grid > div:last-child > p {
+  color: var(--ink-soft);
+}
+
+.sim-close-links {
+  border-top-color: var(--line-dark);
+}
+
+.sim-close-links a {
+  border-bottom-color: var(--line-dark);
+}
+
+.sim-close-links a:hover,
+.sim-close-links a:focus-visible {
+  color: var(--accent-dark);
+}

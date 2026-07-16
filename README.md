@@ -1,36 +1,29 @@
-# Bhavya Jadeja — Portfolio
+# Bhavya Jadeja — AI Deployment Strategist portfolio
 
-A warm, understated personal portfolio built with plain HTML, CSS, and JavaScript for GitHub Pages.
+A warm, light, text-led portfolio built with plain HTML, CSS, and JavaScript for GitHub Pages.
 
-The site contains two connected proof points:
+## Positioning
 
-1. **An anonymised production SaaS transformation case study** covering discovery, three SaaS products, two middleware services, product APIs, UAT, automated data migration, change management, phased rollout, training, and post-go-live support.
-2. **The Enterprise Agent Deployment Simulator**, a deterministic retail-returns workflow covering evidence retrieval, policy controls, risk, human review, safe execution, failure recovery, and auditability.
+The homepage uses the agreed tagline:
 
-The public case study withholds the client name, program type, product names, dates, and implementation-specific details. Published figures are rounded.
+> Agent Development, Deployment Strategy and Agent Management for Enterprise Clients
 
-## Design direction
+The site is positioned specifically toward **AI Deployment Strategist** roles.
 
-This release deliberately avoids the visual patterns common to generic AI-product sites:
+## Main sections
 
-- No neon gradients, glows, decorative grids, or floating glass cards
-- No oversized dashboard language on the portfolio homepage
-- No external font service or UI framework
-- Warm ivory, clay, and forest colours
-- Native system typography with a classic editorial serif
-- Modest type sizes, simple rules, and generous whitespace
-- Business language instead of unnecessary “agentic” terminology
-- Colour reserved for meaning, particularly inside the simulator
-- Quiet, accessible interaction rather than decorative animation
-
-The homepage reads as a personal professional site. The case study reads as an editorial project record. The simulator reads as a calm operations workspace.
+1. **Deployment Strategy** — an article series about moving enterprise AI from use-case discovery into a governed, adopted production service.
+2. **Selected work** — an anonymised production SaaS transformation and the Enterprise Agent Deployment Simulator.
+3. **About** — concise enterprise delivery and agent-product experience.
+4. **Contact** — direct email and LinkedIn links for deployment opportunities.
 
 ## Site structure
 
 ```text
 .
 ├── index.html
-├── styles.css
+├── styles-v5.css
+├── styles.css                 # retained for backward compatibility
 ├── script.js
 ├── 404.html
 ├── site.webmanifest
@@ -40,10 +33,15 @@ The homepage reads as a personal professional site. The case study reads as an e
 │   ├── bhavya-jadeja-profile.jpg
 │   ├── bhavya-jadeja-profile.webp
 │   ├── bhavya-jadeja-social-card.png
-│   ├── project-case-study.png
-│   ├── project-simulator.png
 │   ├── favicon.svg
 │   └── apple-touch-icon.png
+├── deployment-strategy/
+│   ├── index.html
+│   ├── strategy.css
+│   ├── article.css
+│   ├── README.md
+│   └── article-template/
+│       └── index.html
 ├── case-studies/
 │   └── production-saas-transformation/
 │       ├── index.html
@@ -60,54 +58,55 @@ The homepage reads as a personal professional site. The case study reads as an e
 
 ## Update the existing live site
 
-Use the smaller update package and upload or replace these **seven top-level items** in the root of the GitHub Pages repository:
+Upload or replace these top-level items in the root of the GitHub Pages repository:
 
 ```text
 index.html
-styles.css
-404.html
-site.webmanifest
+styles-v5.css
 README.md
-simulator/
+site.webmanifest
+404.html
+assets/
+deployment-strategy/
 case-studies/
+simulator/
 ```
 
-Keep both folders intact. Do not upload the ZIP file or the outer extracted folder.
+The `assets` folder is included because the social-sharing image has been redesigned to match the warm light site.
 
 Suggested commit message:
 
 ```text
-Refine portfolio with a warm human design
+Refine homepage and add Deployment Strategy series
 ```
 
-After GitHub Pages finishes deploying, check:
-
-```text
-https://YOUR-USERNAME.github.io/
-https://YOUR-USERNAME.github.io/simulator/
-https://YOUR-USERNAME.github.io/case-studies/production-saas-transformation/
-```
-
-A hard refresh may be required:
+The homepage references a new stylesheet filename, `styles-v5.css`, so browsers should not retain the previous dark stylesheet. After deployment, still perform a hard refresh once:
 
 ```text
 Windows: Ctrl + F5
 Mac: Command + Shift + R
 ```
 
-## Publish the complete site from scratch
+Check these routes:
 
-1. Create a public repository named `YOUR-USERNAME.github.io`.
-2. Upload every file and folder from the complete package to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select `main` and `/ (root)`, then save.
+```text
+https://YOUR-USERNAME.github.io/
+https://YOUR-USERNAME.github.io/deployment-strategy/
+https://YOUR-USERNAME.github.io/simulator/
+https://YOUR-USERNAME.github.io/case-studies/production-saas-transformation/
+```
 
-## Simulator disclosure
+## Publish a Deployment Strategy article
 
-The simulator is deterministic and frontend-only. It uses synthetic customers, orders, policies, events, and metrics. It does not call a live model, process real customer data, expose an API key, or require a backend.
+See [`deployment-strategy/README.md`](deployment-strategy/README.md).
 
-See [`simulator/README.md`](simulator/README.md) for the workflow, architecture rationale, evaluation material, and production implementation considerations.
+The workflow is:
+
+1. Duplicate `deployment-strategy/article-template/`.
+2. Rename the copied folder with the article URL slug.
+3. Replace the template markers in its `index.html`.
+4. Add the article to the series page and homepage list.
+5. Commit the files to GitHub.
 
 ## Local preview
 
@@ -121,6 +120,7 @@ Then open:
 
 ```text
 http://localhost:8000/
+http://localhost:8000/deployment-strategy/
 http://localhost:8000/simulator/
 http://localhost:8000/case-studies/production-saas-transformation/
 ```

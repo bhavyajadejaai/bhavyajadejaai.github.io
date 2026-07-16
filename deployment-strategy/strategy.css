@@ -1,0 +1,241 @@
+.strategy-shell {
+  width: min(920px, calc(100vw - 48px));
+  margin-inline: auto;
+}
+
+.strategy-hero {
+  padding: 72px 0 86px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.strategy-breadcrumb {
+  display: flex;
+  gap: 9px;
+  margin: 0 0 50px;
+  color: var(--ink-faint);
+  font-size: 0.7rem;
+}
+
+.strategy-breadcrumb a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.strategy-kicker {
+  margin: 0;
+  color: var(--accent-dark);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.strategy-hero h1 {
+  margin: 13px 0 22px;
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 8vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.strategy-lede {
+  max-width: 760px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.32rem, 2.6vw, 1.8rem);
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+}
+
+.strategy-note {
+  max-width: 660px;
+  margin: 23px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.72;
+}
+
+.strategy-section {
+  padding: 88px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.strategy-two-column {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(54px, 9vw, 108px);
+}
+
+.strategy-heading h2,
+.strategy-close h2 {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.strategy-map {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-dark);
+}
+
+.strategy-map li {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 18px;
+  padding: 22px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.strategy-map li > span {
+  color: var(--ink-faint);
+  font-family: var(--serif);
+  font-size: 0.85rem;
+}
+
+.strategy-map h3 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.strategy-map p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.62;
+}
+
+.strategy-articles {
+  background: var(--surface);
+}
+
+.strategy-articles-heading {
+  max-width: 690px;
+  margin-bottom: 36px;
+}
+
+.strategy-articles-heading > p:last-child {
+  margin: 16px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.strategy-article-list {
+  border-top: 1px solid var(--line-dark);
+}
+
+.strategy-article-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 74px;
+  gap: 22px;
+  align-items: start;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.strategy-article-row > span,
+.strategy-article-row em {
+  color: var(--ink-faint);
+  font-size: 0.7rem;
+  font-style: normal;
+}
+
+.strategy-article-row em {
+  justify-self: end;
+}
+
+.strategy-article-row strong {
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+
+.strategy-article-row p {
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.strategy-close {
+  padding: 78px 0;
+  background: var(--paper-deep);
+}
+
+.strategy-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 72px;
+  align-items: end;
+}
+
+.strategy-close h2 {
+  max-width: 620px;
+}
+
+.strategy-close-links {
+  display: grid;
+  gap: 15px;
+}
+
+.strategy-close-links a {
+  display: inline-flex;
+  width: fit-content;
+  align-items: baseline;
+  gap: 7px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.strategy-close-links a:hover,
+.strategy-close-links a:focus-visible {
+  color: var(--accent-dark);
+}
+
+@media (max-width: 760px) {
+  .strategy-shell {
+    width: calc(100vw - 30px);
+  }
+
+  .strategy-hero {
+    padding: 52px 0 62px;
+  }
+
+  .strategy-breadcrumb {
+    margin-bottom: 38px;
+  }
+
+  .strategy-hero h1 {
+    font-size: clamp(3rem, 16vw, 4.6rem);
+  }
+
+  .strategy-section {
+    padding: 66px 0;
+  }
+
+  .strategy-two-column,
+  .strategy-close-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .strategy-article-row {
+    grid-template-columns: 32px 1fr;
+  }
+
+  .strategy-article-row em {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

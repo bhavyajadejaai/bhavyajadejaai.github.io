@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f2ea">
+  <title>Deployment Strategy — Bhavya Jadeja</title>
+  <meta name="description" content="A practical article series by Bhavya Jadeja on moving enterprise AI from an approved use case into a governed, adopted production service.">
+  <meta name="author" content="Bhavya Jadeja">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deployment Strategy — Bhavya Jadeja">
+  <meta property="og:description" content="A practical field guide to enterprise AI deployment.">
+  <meta property="og:image" content="../assets/bhavya-jadeja-social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles-v5.css?v=5">
+  <link rel="stylesheet" href="strategy.css?v=5">
+</head>
+<body class="strategy-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="../" aria-label="Bhavya Jadeja portfolio home">
+        <span class="brand-name">Bhavya Jadeja</span>
+        <span class="brand-role">AI Deployment Strategist</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#series">Series map</a>
+        <a href="#articles">Articles</a>
+        <a href="../#work">Selected work</a>
+        <a href="../#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="strategy-hero" aria-labelledby="strategy-title">
+      <div class="strategy-shell">
+        <p class="strategy-breadcrumb"><a href="../">Portfolio</a><span aria-hidden="true">/</span><span>Deployment Strategy</span></p>
+        <p class="strategy-kicker">Article series</p>
+        <h1 id="strategy-title">Deployment Strategy</h1>
+        <p class="strategy-lede">A practical field guide to moving enterprise AI from an approved use case into a reliable, governed and adopted production service.</p>
+        <p class="strategy-note">The series follows the work in sequence. Each article will focus on one decision, the evidence required, and the operating consequences of getting it wrong.</p>
+      </div>
+    </section>
+
+    <section class="strategy-section" id="series" aria-labelledby="series-title">
+      <div class="strategy-shell strategy-two-column">
+        <div class="strategy-heading">
+          <p class="strategy-kicker">The deployment strategy map</p>
+          <h2 id="series-title">Six stages from workflow to managed service.</h2>
+        </div>
+        <ol class="strategy-map">
+          <li>
+            <span>01</span>
+            <div><h3>Discover the workflow</h3><p>Understand the real work, users, decisions, data, exceptions and constraints before choosing the technology.</p></div>
+          </li>
+          <li>
+            <span>02</span>
+            <div><h3>Prioritise the use case</h3><p>Balance business value, feasibility, risk, evidence quality, change effort and the cost of failure.</p></div>
+          </li>
+          <li>
+            <span>03</span>
+            <div><h3>Design the operating model</h3><p>Define system responsibilities, integrations, human judgment, ownership, controls, support and rollout.</p></div>
+          </li>
+          <li>
+            <span>04</span>
+            <div><h3>Evaluate before launch</h3><p>Turn quality, groundedness, policy, escalation, latency and cost into explicit release criteria.</p></div>
+          </li>
+          <li>
+            <span>05</span>
+            <div><h3>Launch with control</h3><p>Sequence the rollout, prepare users, monitor behaviour, preserve rollback options and keep accountability visible.</p></div>
+          </li>
+          <li>
+            <span>06</span>
+            <div><h3>Manage in production</h3><p>Track outcomes, investigate failures, control changes, rerun evaluations and improve the service over time.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="strategy-section strategy-articles" id="articles" aria-labelledby="articles-title">
+      <div class="strategy-shell">
+        <div class="strategy-heading strategy-articles-heading">
+          <p class="strategy-kicker">Articles</p>
+          <h2 id="articles-title">The first chapters.</h2>
+          <p>New essays will be added here and surfaced near the top of the portfolio homepage.</p>
+        </div>
+        <div class="strategy-article-list">
+          <div class="strategy-article-row">
+            <span>01</span>
+            <div><strong>Start with the workflow, not the model</strong><p>How to find the actual deployment problem before designing an agent.</p></div>
+            <em>Planned</em>
+          </div>
+          <div class="strategy-article-row">
+            <span>02</span>
+            <div><strong>Use evals as release criteria</strong><p>Why a good demo is not evidence that a system is ready for production.</p></div>
+            <em>Planned</em>
+          </div>
+          <div class="strategy-article-row">
+            <span>03</span>
+            <div><strong>Who owns the agent after go-live?</strong><p>Product ownership, operational support, change control and accountable decision-making.</p></div>
+            <em>Planned</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strategy-close">
+      <div class="strategy-shell strategy-close-grid">
+        <div>
+          <p class="strategy-kicker">Applied work</p>
+          <h2>The articles explain the method. The projects show it in practice.</h2>
+        </div>
+        <div class="strategy-close-links">
+          <a href="../case-studies/production-saas-transformation/">Read the production case study <span aria-hidden="true">→</span></a>
+          <a href="../simulator/">Run the deployment simulator <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v5-footer">
+    <div class="strategy-shell v5-footer-inner">
+      <p>© <span id="year">2026</span> Bhavya Jadeja</p>
+      <p>Deployment Strategy</p>
+      <a href="#main-content">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+</body>
+</html>
