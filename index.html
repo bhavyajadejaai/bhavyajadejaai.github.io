@@ -298,27 +298,65 @@
 
         <div class="section-content">
           <div class="section-heading" data-reveal>
-            <p class="section-kicker">Selected work</p>
-            <h2 id="projects-title">Case studies are being prepared.</h2>
+            <p class="section-kicker">Flagship interactive build</p>
+            <h2 id="projects-title">See how I design an enterprise agent for production constraints.</h2>
           </div>
 
-          <!-- Replace this panel with project cards when the project list is ready. See README.md. -->
-          <div class="projects-panel" data-reveal>
-            <div class="projects-status">
-              <span class="pulse" aria-hidden="true"></span>
-              In development
+          <article class="project-feature" data-reveal>
+            <div class="project-feature-copy">
+              <div class="projects-status">
+                <span class="pulse" aria-hidden="true"></span>
+                Interactive simulation · v1
+              </div>
+              <h3>Enterprise Agent Deployment Simulator</h3>
+              <p>Run a retail clothing-return request through planning, enterprise tools, policy evaluation, defect evidence, fraud controls, independent verification, human approval, execution, and audit.</p>
+              <div class="projects-topics" aria-label="Capabilities demonstrated">
+                <span>Agent orchestration</span>
+                <span>Enterprise tools</span>
+                <span>Evals &amp; guardrails</span>
+                <span>Human-in-the-loop</span>
+                <span>Observability</span>
+              </div>
+              <div class="project-actions">
+                <a class="button button-primary" href="simulator/">
+                  Run the workflow
+                  <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                </a>
+                <a class="button button-ghost" href="simulator/#architecture">
+                  Read the architecture
+                  <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 13 13 7M8 7h5v5"/></svg>
+                </a>
+              </div>
             </div>
-            <div>
-              <h3>Project stories will be added here.</h3>
-              <p>Upcoming material will document selected work across enterprise agent deployment, conversational design, context and retrieval, evaluation, and agent operating models—without exposing client-sensitive information.</p>
+
+            <div class="project-preview" aria-hidden="true">
+              <div class="project-preview-topbar">
+                <span></span>
+                <p>Retail Returns Orchestrator</p>
+                <em>Synthetic</em>
+              </div>
+              <div class="project-preview-canvas">
+                <div class="preview-node preview-node-request"><small>Input</small><strong>Return request</strong><i></i></div>
+                <span class="preview-line preview-line-one"></span>
+                <div class="preview-node preview-node-plan"><small>Model</small><strong>Planner</strong><i></i></div>
+                <span class="preview-line preview-line-two"></span>
+                <div class="preview-stack">
+                  <div class="preview-node"><small>Tool</small><strong>Order</strong><i></i></div>
+                  <div class="preview-node"><small>Rules</small><strong>Policy</strong><i></i></div>
+                  <div class="preview-node"><small>Risk</small><strong>Fraud</strong><i></i></div>
+                </div>
+                <span class="preview-line preview-line-three"></span>
+                <div class="preview-node preview-node-check"><small>Control</small><strong>Verify</strong><i></i></div>
+                <span class="preview-line preview-line-four"></span>
+                <div class="preview-node preview-node-human"><small>Human</small><strong>Approve</strong><i></i></div>
+              </div>
+              <div class="project-preview-metrics">
+                <div><span>Evidence</span><strong>100%</strong></div>
+                <div><span>Policy checks</span><strong>15</strong></div>
+                <div><span>Confidence</span><strong>93%</strong></div>
+              </div>
             </div>
-            <div class="projects-topics" aria-label="Planned project topics">
-              <span>Deployment playbooks</span>
-              <span>Retrieval strategy</span>
-              <span>Agent evaluation</span>
-              <span>Operating models</span>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>

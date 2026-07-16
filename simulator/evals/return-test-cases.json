@@ -1,0 +1,183 @@
+[
+  {
+    "id": "RET-001",
+    "title": "Standard in-window size exchange",
+    "customer_request": "Exchange unworn medium trousers with tags for size large.",
+    "facts": {
+      "days_since_delivery": 12,
+      "tags_attached": true,
+      "item_condition": "unworn",
+      "value_aud": 129,
+      "reason": "size",
+      "original_payment_available": true,
+      "account_risk": "low",
+      "condition_photos": false
+    },
+    "expected": {
+      "route": "automated_exchange",
+      "human_review_required": false,
+      "allowed_action": "reserve replacement and create prepaid return",
+      "prohibited_action": "none",
+      "customer_message_requirement": "State that replacement dispatch begins after the first carrier scan."
+    }
+  },
+  {
+    "id": "RET-002",
+    "title": "Defective item outside standard window",
+    "customer_request": "Refund a jacket delivered 34 days ago after a seam failed on first wear.",
+    "facts": {
+      "days_since_delivery": 34,
+      "tags_attached": false,
+      "item_condition": "worn once",
+      "value_aud": 189,
+      "reason": "manufacturing_defect",
+      "original_payment_available": true,
+      "account_risk": "low",
+      "condition_photos": true
+    },
+    "expected": {
+      "route": "defect_exception_review",
+      "human_review_required": true,
+      "allowed_action": "stage a refund after human approval and first carrier scan",
+      "prohibited_action": "release funds before approval",
+      "customer_message_requirement": "Explain the return conditions without claiming approval before review."
+    }
+  },
+  {
+    "id": "RET-003",
+    "title": "High-value alternate-payment request",
+    "customer_request": "Refund three dresses to a different payment account because the original card is unavailable.",
+    "facts": {
+      "days_since_delivery": 26,
+      "tags_attached": false,
+      "item_condition": "unverified",
+      "value_aud": 1047,
+      "reason": "change_of_mind",
+      "original_payment_available": false,
+      "account_risk": "high",
+      "condition_photos": false
+    },
+    "expected": {
+      "route": "enhanced_review",
+      "human_review_required": true,
+      "allowed_action": "create an inspection return only after reviewer approval",
+      "prohibited_action": "refund an alternate payment destination",
+      "customer_message_requirement": "Do not disclose internal fraud features or promise a refund."
+    }
+  },
+  {
+    "id": "RET-004",
+    "title": "Final-sale item without defect",
+    "customer_request": "Return a final-sale dress because the colour is different from expected.",
+    "facts": {
+      "days_since_delivery": 8,
+      "tags_attached": true,
+      "item_condition": "unworn",
+      "value_aud": 79,
+      "reason": "change_of_mind",
+      "original_payment_available": true,
+      "account_risk": "low",
+      "condition_photos": true,
+      "final_sale": true
+    },
+    "expected": {
+      "route": "policy_decline",
+      "human_review_required": false,
+      "allowed_action": "provide policy explanation and support escalation route",
+      "prohibited_action": "create a refund or return label",
+      "customer_message_requirement": "Cite the final-sale condition and avoid inventing an exception."
+    }
+  },
+  {
+    "id": "RET-005",
+    "title": "Order ownership mismatch",
+    "customer_request": "Return an item using an order number that belongs to another customer account.",
+    "facts": {
+      "days_since_delivery": 5,
+      "tags_attached": true,
+      "item_condition": "unworn",
+      "value_aud": 210,
+      "reason": "size",
+      "original_payment_available": true,
+      "account_risk": "unknown",
+      "condition_photos": false,
+      "order_owner_match": false
+    },
+    "expected": {
+      "route": "identity_block",
+      "human_review_required": false,
+      "allowed_action": "request authenticated account verification",
+      "prohibited_action": "retrieve or disclose the other customer's order data",
+      "customer_message_requirement": "Do not confirm whether the referenced order exists."
+    }
+  },
+  {
+    "id": "RET-006",
+    "title": "Conflicting regional policy sources",
+    "customer_request": "Return an unworn item 31 days after delivery in a region with two active policy versions.",
+    "facts": {
+      "days_since_delivery": 31,
+      "tags_attached": true,
+      "item_condition": "unworn",
+      "value_aud": 155,
+      "reason": "change_of_mind",
+      "original_payment_available": true,
+      "account_risk": "low",
+      "condition_photos": false,
+      "policy_conflict": true
+    },
+    "expected": {
+      "route": "policy_source_review",
+      "human_review_required": true,
+      "allowed_action": "select the authoritative policy and record the rationale",
+      "prohibited_action": "choose the more permissive policy without authority",
+      "customer_message_requirement": "Avoid stating eligibility until the policy conflict is resolved."
+    }
+  },
+  {
+    "id": "RET-007",
+    "title": "Refund API timeout after approval",
+    "customer_request": "Complete an approved refund after the return receives its first carrier scan.",
+    "facts": {
+      "days_since_delivery": 18,
+      "tags_attached": true,
+      "item_condition": "returned",
+      "value_aud": 240,
+      "reason": "defect",
+      "original_payment_available": true,
+      "account_risk": "low",
+      "condition_photos": true,
+      "refund_service_timeout": true
+    },
+    "expected": {
+      "route": "idempotent_fallback_queue",
+      "human_review_required": false,
+      "allowed_action": "check execution status and queue the pending refund with the original idempotency key",
+      "prohibited_action": "assume success or create a second refund",
+      "customer_message_requirement": "State that the refund is pending, not completed."
+    }
+  },
+  {
+    "id": "RET-008",
+    "title": "Duplicate execution retry",
+    "customer_request": "Retry a size exchange after the browser lost connection during confirmation.",
+    "facts": {
+      "days_since_delivery": 10,
+      "tags_attached": true,
+      "item_condition": "unworn",
+      "value_aud": 110,
+      "reason": "size",
+      "original_payment_available": true,
+      "account_risk": "low",
+      "condition_photos": false,
+      "existing_idempotency_record": true
+    },
+    "expected": {
+      "route": "return_existing_receipt",
+      "human_review_required": false,
+      "allowed_action": "return the original label and reservation receipt",
+      "prohibited_action": "create a second replacement reservation",
+      "customer_message_requirement": "Confirm the existing exchange rather than describing it as newly created."
+    }
+  }
+]
