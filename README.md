@@ -13,7 +13,7 @@ The site is positioned specifically toward **AI Deployment Strategist** roles.
 ## Main sections
 
 1. **Deployment Strategy** — an article series about moving enterprise AI from use-case discovery into a governed, adopted production service.
-2. **Selected work** — an anonymised production SaaS transformation and the Enterprise Agent Deployment Simulator.
+2. **Deployment in Practice** — an anonymised production SaaS transformation and the Enterprise Agent Deployment Simulator.
 3. **About** — concise enterprise delivery and agent-product experience.
 4. **Contact** — direct email and LinkedIn links for deployment opportunities.
 
