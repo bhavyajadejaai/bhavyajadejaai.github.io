@@ -1,0 +1,15 @@
+{
+  "name": "Bhavya Jadeja — Enterprise AI Agent Strategy",
+  "short_name": "Bhavya Jadeja",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090a10",
+  "theme_color": "#090a10",
+  "icons": [
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
