@@ -1,12 +1,23 @@
 # Enterprise Agent Deployment Simulator
 
-A deterministic, frontend-only demonstration of a production-oriented retail clothing-returns workflow.
+A deterministic, frontend-only simulation of a production-oriented retail clothing-returns workflow.
 
-The simulator is designed to show how an enterprise request can be decomposed, routed through specialist tools and analysis, independently verified, paused for human judgment, safely executed, and recorded in an audit trail.
+Version 1.1 presents the workflow as a restrained enterprise operations console rather than a decorative AI diagram. Visible labels use business-process language, while the architecture material explains where model reasoning, deterministic services, enterprise tools, policy controls, and human judgment belong.
 
-## Current version
+## Design objective
 
-Version 1 runs entirely in the browser using synthetic data:
+The simulator demonstrates how an enterprise request can be:
+
+1. Understood and decomposed
+2. Enriched with customer, order, policy, condition, risk, and inventory evidence
+3. Converted into a controlled recommendation
+4. Independently verified
+5. Paused for human judgment when required
+6. Executed safely and recorded in an audit trail
+
+## Current implementation
+
+The current version runs entirely in the browser using synthetic data:
 
 - No model API
 - No API keys
@@ -15,13 +26,13 @@ Version 1 runs entirely in the browser using synthetic data:
 - No external JavaScript libraries
 - No build process
 
-The deterministic implementation is intentional. It makes the demonstration reliable in interviews, prevents cost or key exposure, and allows every control path to be inspected.
+The deterministic implementation is intentional. It makes the demonstration reliable during interviews, prevents cost or key exposure, and lets every control path be inspected repeatedly.
 
 ## Scenarios
 
 1. **Defective jacket** — A 34-day-old jacket with removed tags and evidence of a manufacturing defect. The workflow identifies an exception and pauses for human approval.
-2. **Size exchange** — A low-risk, in-window, tagged exchange that can complete within the autonomous policy boundary.
-3. **High-risk refund** — A high-value multi-item request involving missing tags and an alternate payment destination. Financial action remains blocked pending enhanced review.
+2. **Size exchange** — A low-risk, in-window, tagged exchange that can complete within the approved autonomous boundary.
+3. **High-risk refund** — A high-value multi-item request involving missing tags and an alternate payment destination. Financial automation remains blocked pending enhanced review.
 
 Visitors can also inject:
 
@@ -29,55 +40,60 @@ Visitors can also inject:
 - Missing condition evidence
 - A downstream refund-service timeout
 
-## Workflow
+## Visible workflow
 
 ```text
-Request intake
+Understand request
     ↓
-Workflow planner
+Plan work
     ↓
-Parallel specialist work
-    ├── Customer and order lookup
-    ├── Policy engine
-    ├── Defect evidence analysis
-    ├── Fraud and abuse risk
-    └── Inventory and return route
+Retrieve order ─ Check eligibility ─ Assess condition
+    └────────── Review risk ─ Check return route
     ↓
-Decision synthesis
+Recommend action
     ↓
-Independent evaluations and guardrails
+Verify decision
     ↓
-Conditional human approval
+Review exception, when required
     ↓
-Safe action execution
+Execute resolution
     ↓
-Customer response and audit record
+Notify and record
 ```
 
-Not every component is presented as an autonomous agent. Identity, policy enforcement, permissions, execution, and audit controls are deterministic because they need to be predictable, testable, and governable.
+Not every component is represented as an autonomous agent. Identity, permissions, policy enforcement, financial execution, and audit controls are deterministic because they need to remain predictable, testable, and governable.
+
+## Interface principles
+
+- One restrained accent colour; state colours carry operational meaning.
+- No continuous decorative animation, glows, or science-fiction visual language.
+- Business terminology in the main workflow.
+- Detailed architecture and control explanations available on demand.
+- Mobile workflow rendered as a readable vertical sequence rather than a compressed graph.
+- Run summary kept concise, with detailed events contained in the activity log.
 
 ## Files
 
 ```text
 simulator/
-├── index.html                 Interactive page and architecture narrative
-├── simulator.css              Dashboard layout, workflow states, and responsive design
-├── simulator.js               Synthetic scenarios and orchestration state machine
-├── README.md                  This document
+├── index.html
+├── simulator.css
+├── simulator.js
+├── README.md
 └── evals/
-    ├── return-test-cases.json Synthetic boundary and failure cases
-    └── evaluation-rubric.md  Illustrative production-readiness measures
+    ├── return-test-cases.json
+    └── evaluation-rubric.md
 ```
 
 ## Production implementation considerations
 
-A live implementation would require a secure backend or serverless service rather than calling model APIs from the browser. It would also need:
+A live implementation would require a secure backend or serverless service rather than browser-side model calls. It would also require:
 
 - Authenticated, customer-scoped access
 - Secret management
 - Tool allowlists and least-privilege permissions
 - Structured model outputs
-- Policy and prompt versioning
+- Policy, model, and prompt versioning
 - Evaluation and regression suites
 - Rate and spending limits
 - Timeouts, retries, circuit breakers, and fallback queues

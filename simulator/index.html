@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#090a10">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3f2ee">
 
   <title>Enterprise Agent Deployment Simulator — Bhavya Jadeja</title>
   <meta name="description" content="An interactive retail returns orchestration simulation demonstrating planning, enterprise tool use, policy evaluation, guardrails, human approval, and auditability.">
@@ -49,7 +49,7 @@
       <div class="nav-links" id="nav-links">
         <a href="#simulator">Simulator</a>
         <a href="#architecture">Architecture</a>
-        <a href="#case-study">Case study</a>
+        <a href="#case-study">Design context</a>
         <a href="../">Portfolio</a>
         <a class="nav-contact" href="mailto:bhavya.jadeja.ai@gmail.com?subject=Enterprise%20Agent%20Deployment%20Simulator">Discuss the design</a>
       </div>
@@ -58,42 +58,30 @@
 
   <main id="main-content">
     <section class="sim-hero" aria-labelledby="sim-title">
-      <div class="sim-wide-shell sim-hero-grid">
-        <div class="sim-hero-copy" data-reveal>
-          <div class="sim-breadcrumb">
-            <a href="../">Portfolio</a>
-            <span aria-hidden="true">/</span>
-            <span>Flagship project</span>
-          </div>
-          <p class="eyebrow"><span></span> Interactive enterprise AI simulation</p>
-          <h1 id="sim-title">Enterprise Agent<br><em>Deployment Simulator</em></h1>
-          <p class="sim-hero-lede">A production-oriented retail returns workflow that plans work, retrieves enterprise evidence, applies policy, evaluates risk, pauses for human judgment, and records every decision.</p>
-          <div class="sim-disclosure" role="note">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Z"/><path d="M12 12 3.8 7.5M12 12l8.2-4.5M12 12v9"/></svg>
-            <div>
-              <strong>Deterministic demonstration</strong>
-              <span>All customers, orders, policies, events, and metrics are synthetic. No live model or customer data is used.</span>
-            </div>
-          </div>
+      <div class="sim-wide-shell">
+        <div class="sim-breadcrumb" data-reveal>
+          <a href="../">Portfolio</a>
+          <span aria-hidden="true">/</span>
+          <span>Interactive project</span>
         </div>
 
-        <div class="sim-hero-proof" data-reveal data-delay="120" aria-label="Capabilities demonstrated">
-          <div class="proof-orbit" aria-hidden="true">
-            <span></span><span></span><span></span>
+        <div class="sim-hero-grid">
+          <div class="sim-hero-copy" data-reveal>
+            <p class="sim-label">Enterprise Agent Deployment Simulator</p>
+            <h1 id="sim-title">A retail return, designed as a controlled enterprise workflow.</h1>
+            <p class="sim-hero-lede">Follow a customer request through identity, evidence retrieval, policy, risk, independent verification, conditional human approval, safe execution, and audit.</p>
+            <div class="sim-disclosure" role="note">
+              <strong>Interactive simulation</strong>
+              <span>All customers, orders, policies, events, and metrics are synthetic. The workflow is deterministic and does not use a live model or customer data.</span>
+            </div>
           </div>
-          <div class="proof-card proof-card-main">
-            <p>Scenario</p>
-            <strong>Retail clothing returns</strong>
-            <span>From customer request to auditable resolution</span>
-          </div>
-          <div class="proof-card proof-card-small proof-card-a">
-            <p>Control</p>
-            <strong>Human-in-the-loop</strong>
-          </div>
-          <div class="proof-card proof-card-small proof-card-b">
-            <p>Operations</p>
-            <strong>Retries · fallback · audit</strong>
-          </div>
+
+          <dl class="sim-project-facts" data-reveal data-delay="100">
+            <div><dt>Business process</dt><dd>Clothing returns</dd></div>
+            <div><dt>Architecture</dt><dd>Hybrid reasoning and deterministic controls</dd></div>
+            <div><dt>Autonomy</dt><dd>Bounded by policy, risk, and decision impact</dd></div>
+            <div><dt>Operating model</dt><dd>Human review for exceptions and consequential actions</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -102,8 +90,8 @@
       <div class="sim-wide-shell">
         <div class="workspace-heading" data-reveal>
           <div>
-            <p class="section-kicker">Live orchestration workspace</p>
-            <h2 id="workspace-title">Run the return from request to resolution.</h2>
+            <p class="section-kicker">Interactive workflow</p>
+            <h2 id="workspace-title">Review a return decision as it moves through evidence and controls.</h2>
           </div>
           <div class="workspace-status" aria-live="polite">
             <span class="status-dot" id="status-dot" aria-hidden="true"></span>
@@ -121,12 +109,12 @@
                 <svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/><path d="M3 12h4M17 12h4M12 3v4M12 17v4"/></svg>
               </span>
               <div>
-                <strong>Retail Returns Orchestrator</strong>
-                <span>Simulation environment · v1.0</span>
+                <strong>Returns decision workspace</strong>
+                <span>Interactive prototype · v1.1</span>
               </div>
             </div>
             <div class="console-state">
-              <span class="environment-badge">Synthetic data</span>
+              <span class="environment-badge">Synthetic case data</span>
               <span class="run-id">Run <strong id="run-id">—</strong></span>
             </div>
           </div>
@@ -178,9 +166,9 @@
               <div class="panel-heading">
                 <div>
                   <span>01</span>
-                  <h3 id="request-title">Enterprise request</h3>
+                  <h3 id="request-title">Case</h3>
                 </div>
-                <span class="live-badge">Input</span>
+                <span class="live-badge">Customer request</span>
               </div>
 
               <div class="customer-card">
@@ -225,12 +213,12 @@
               <div class="panel-heading workflow-heading">
                 <div>
                   <span>02</span>
-                  <h3 id="workflow-title">Agentic orchestration</h3>
+                  <h3 id="workflow-title">Decision workflow</h3>
                 </div>
                 <div class="workflow-legend" aria-label="Workflow status legend">
                   <span><i class="legend-ready"></i>Ready</span>
-                  <span><i class="legend-active"></i>Running</span>
-                  <span><i class="legend-complete"></i>Complete</span>
+                  <span><i class="legend-active"></i>Active</span>
+                  <span><i class="legend-complete"></i>Done</span>
                   <span><i class="legend-review"></i>Review</span>
                 </div>
               </div>
@@ -259,78 +247,78 @@
 
                   <button class="workflow-node node-intake" type="button" data-node="intake" aria-label="Inspect request intake">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></svg></span>
-                    <span class="node-copy"><small>Entry</small><strong>Request intake</strong><em>Ready</em></span>
+                    <span class="node-copy"><small>Input</small><strong>Understand request</strong><em>Ready</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-planner" type="button" data-node="planner" aria-label="Inspect planner">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h5M8 16h7"/></svg></span>
-                    <span class="node-copy"><small>Model</small><strong>Workflow planner</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Plan</small><strong>Plan work</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-order" type="button" data-node="order" aria-label="Inspect customer and order lookup">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2M8 12h8"/></svg></span>
-                    <span class="node-copy"><small>Tool</small><strong>Customer &amp; order</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Data</small><strong>Retrieve order</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-policy" type="button" data-node="policy" aria-label="Inspect policy engine">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.7 8.2 7 10 4.3-1.8 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></svg></span>
-                    <span class="node-copy"><small>Rules</small><strong>Policy engine</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Policy</small><strong>Check eligibility</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-condition" type="button" data-node="condition" aria-label="Inspect condition evidence analysis">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 17 4-5 4 3 3-4 5 6H4Z"/><path d="M8 8h.01"/><path d="M4 5h16v14H4z"/></svg></span>
-                    <span class="node-copy"><small>Vision</small><strong>Defect evidence</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Evidence</small><strong>Assess condition</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-risk" type="button" data-node="risk" aria-label="Inspect fraud and abuse risk">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2M16 4h5v5"/></svg></span>
-                    <span class="node-copy"><small>Risk</small><strong>Fraud &amp; abuse</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Risk</small><strong>Review risk</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-logistics" type="button" data-node="logistics" aria-label="Inspect inventory and refund route">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10h3l3 3v4h-6z"/><path d="M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></span>
-                    <span class="node-copy"><small>Tools</small><strong>Return route</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Fulfilment</small><strong>Check return route</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-synthesis" type="button" data-node="synthesis" aria-label="Inspect decision synthesis">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/><path d="M8 5h11v11"/></svg></span>
-                    <span class="node-copy"><small>Model</small><strong>Decision synthesis</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Decision</small><strong>Recommend action</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-verification" type="button" data-node="verification" aria-label="Inspect evaluation and guardrails">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12 9 17 20 6"/><path d="M4 6h8M4 18h5"/></svg></span>
-                    <span class="node-copy"><small>Control</small><strong>Evals &amp; guardrails</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Control</small><strong>Verify decision</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-review" type="button" data-node="review" aria-label="Inspect human approval">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 11 2 2 3-4"/></svg></span>
-                    <span class="node-copy"><small>Human</small><strong>Exception approval</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Review</small><strong>Review exception</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-execute" type="button" data-node="execute" aria-label="Inspect return execution">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 7 9 18l-5-5"/><path d="M16 3h5v5"/></svg></span>
-                    <span class="node-copy"><small>Action</small><strong>Execute return</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Action</small><strong>Execute resolution</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
                   <button class="workflow-node node-response" type="button" data-node="response" aria-label="Inspect customer response">
                     <span class="node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/><path d="M8 9h8M8 13h5"/></svg></span>
-                    <span class="node-copy"><small>Output</small><strong>Response &amp; audit</strong><em>Waiting</em></span>
+                    <span class="node-copy"><small>Record</small><strong>Notify and record</strong><em>Waiting</em></span>
                     <span class="node-state" aria-hidden="true"></span>
                   </button>
 
-                  <div class="lane-label lane-specialists" aria-hidden="true">Parallel specialist work</div>
-                  <div class="lane-label lane-controls" aria-hidden="true">Independent control layer</div>
+                  <div class="lane-label lane-specialists" aria-hidden="true">Evidence and operational checks</div>
+                  <div class="lane-label lane-controls" aria-hidden="true">Independent verification and approval</div>
                   </div>
                 </div>
               </div>
@@ -340,7 +328,7 @@
               <div class="panel-heading">
                 <div>
                   <span>03</span>
-                  <h3 id="inspector-title">Component inspector</h3>
+                  <h3 id="inspector-title">Step details</h3>
                 </div>
                 <span class="inspector-state" id="inspector-state">Selected</span>
               </div>
@@ -349,8 +337,8 @@
                 <div class="inspector-icon" id="inspector-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></svg>
                 </div>
-                <p class="inspector-type" id="inspector-type">ENTRY CONTROL</p>
-                <h4 id="inspector-name">Request intake</h4>
+                <p class="inspector-type" id="inspector-type">Input control</p>
+                <h4 id="inspector-name">Understand request</h4>
                 <p class="inspector-description" id="inspector-description">Normalises the customer request, verifies identity, classifies decision impact, and establishes what evidence and approvals are required.</p>
 
                 <div class="inspector-block">
@@ -373,7 +361,7 @@
                 <div class="human-decision" id="human-decision" hidden>
                   <div class="decision-alert">
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><path d="M10.3 3.7 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/></svg>
-                    <div><strong>Human judgment required</strong><span id="human-decision-reason">Policy exception exceeds the autonomous approval threshold.</span></div>
+                    <div><strong>Review required</strong><span id="human-decision-reason">Policy exception exceeds the autonomous approval threshold.</span></div>
                   </div>
                   <label for="review-note">Reviewer note</label>
                   <textarea id="review-note" rows="3">Defect evidence is consistent with a manufacturing fault. Approve the policy exception and refund after carrier scan.</textarea>
@@ -389,8 +377,8 @@
 
           <div class="telemetry-strip" aria-label="Simulated workflow telemetry">
             <div class="telemetry-label">
-              <span>Simulated telemetry</span>
-              <small>Updates as the workflow runs</small>
+              <span>Run summary</span>
+              <small>Simulated operational measures</small>
             </div>
             <dl class="telemetry-grid">
               <div><dt>Elapsed</dt><dd id="metric-elapsed">0.0s</dd></div>
@@ -408,7 +396,7 @@
               <div class="event-heading">
                 <div>
                   <span class="event-pulse" aria-hidden="true"></span>
-                  <h3 id="event-title">Orchestration event stream</h3>
+                  <h3 id="event-title">Activity log</h3>
                 </div>
                 <button type="button" id="clear-log-button">Clear</button>
               </div>
@@ -509,12 +497,12 @@
       <div class="shell section-layout">
         <div class="section-label" data-reveal>
           <span>02</span>
-          <p>Case study</p>
+          <p>Design context</p>
         </div>
         <div class="section-content">
           <div class="section-heading" data-reveal>
-            <p class="section-kicker">Why retail returns</p>
-            <h2 id="case-study-title">A familiar customer moment with serious enterprise complexity.</h2>
+            <p class="section-kicker">Why this workflow</p>
+            <h2 id="case-study-title">A familiar customer moment with serious operational complexity.</h2>
           </div>
 
           <div class="case-study-grid">
@@ -571,15 +559,15 @@
       <div class="shell sim-cta" data-reveal>
         <p class="section-kicker">Deployment thinking in practice</p>
         <h2>A useful agent is a governed workflow—not a clever answer.</h2>
-        <p>This first version is intentionally deterministic and frontend-only. The next build phase can add an evaluation harness, architecture documentation, synthetic test cases, and an optional secure model-backed execution path.</p>
+        <p>This version is intentionally deterministic and frontend-only. It is designed to make the workflow, controls, failure paths, and deployment choices inspectable before any live model integration is introduced.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="mailto:bhavya.jadeja.ai@gmail.com?subject=Enterprise%20Agent%20Deployment%20Simulator">
             Discuss the design
             <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a>
-          <a class="button button-ghost" href="../">
-            Return to portfolio
-            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+          <a class="button button-ghost" href="../case-studies/production-saas-transformation/">
+            Read the production SaaS case study
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a>
         </div>
       </div>

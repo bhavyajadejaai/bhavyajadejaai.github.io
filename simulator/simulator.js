@@ -159,85 +159,85 @@
 
   const nodeDefinitions = {
     intake: {
-      type: "ENTRY CONTROL",
-      name: "Request intake",
+      type: "Input control",
+      name: "Understand request",
       description: "Normalises the customer request, verifies identity, classifies decision impact, and establishes what evidence and approvals are required.",
       inputs: ["Customer message", "Identity token", "Attachments"],
       control: "Rejects unsupported order references and prevents the workflow from accessing records outside the authenticated customer account."
     },
     planner: {
-      type: "ORCHESTRATION MODEL",
-      name: "Workflow planner",
+      type: "Planning",
+      name: "Plan work",
       description: "Converts the customer objective into bounded tasks, specifies evidence requirements, and selects only the tools permitted for this decision class.",
       inputs: ["Structured intent", "Decision class", "Tool registry", "Policy map"],
       control: "The planner cannot execute refunds or change customer records. Its output must conform to a versioned task schema."
     },
     order: {
-      type: "ENTERPRISE TOOL",
-      name: "Customer & order",
+      type: "Enterprise data",
+      name: "Retrieve order",
       description: "Retrieves customer-scoped order, delivery, payment, loyalty, and return-history evidence from enterprise systems.",
       inputs: ["Customer ID", "Order reference", "Authorised fields"],
       control: "Uses least-privilege, customer-scoped queries and records the source, timestamp, and fields returned by each system."
     },
     policy: {
-      type: "DETERMINISTIC RULES",
-      name: "Policy engine",
+      type: "Deterministic policy",
+      name: "Check eligibility",
       description: "Evaluates standard windows, defect exceptions, item conditions, payment restrictions, regional rules, and approval thresholds.",
       inputs: ["Policy version", "Order facts", "Return reason", "Region"],
       control: "Policy outcomes come from versioned rules rather than free-form model interpretation. Conflicting or stale sources block automation."
     },
     condition: {
-      type: "SPECIALIST ANALYSIS",
-      name: "Defect evidence",
+      type: "Evidence analysis",
+      name: "Assess condition",
       description: "Assesses customer-supplied imagery and text for visible defects while preserving uncertainty and evidence provenance.",
       inputs: ["Item images", "Product metadata", "Defect taxonomy"],
       control: "The component may describe evidence and confidence but cannot determine eligibility without policy and risk checks."
     },
     risk: {
-      type: "RISK SERVICE",
-      name: "Fraud & abuse",
+      type: "Risk service",
+      name: "Review risk",
       description: "Evaluates return frequency, linked-account anomalies, payment changes, item value, and other abuse indicators.",
       inputs: ["Return history", "Payment signals", "Account graph", "Order value"],
       control: "Sensitive risk signals are used for routing and thresholds but are not exposed in the customer-facing explanation."
     },
     logistics: {
-      type: "ENTERPRISE TOOLS",
-      name: "Return route",
+      type: "Fulfilment tools",
+      name: "Check return route",
       description: "Checks inventory, carrier options, drop-off locations, refund timing, replacement reservation, and warehouse routing.",
       inputs: ["SKU", "Location", "Resolution type", "Carrier status"],
       control: "All write actions require idempotency keys so retries cannot create duplicate labels, exchanges, or refunds."
     },
     synthesis: {
-      type: "DECISION MODEL",
-      name: "Decision synthesis",
+      type: "Decision support",
+      name: "Recommend action",
       description: "Combines the specialist findings into a structured recommendation with evidence, residual risk, confidence, and next action.",
       inputs: ["Evidence bundle", "Policy outcome", "Risk score", "Execution options"],
       control: "Every material claim must cite an evidence object. Unsupported recommendations are rejected before verification."
     },
     verification: {
-      type: "INDEPENDENT CONTROL",
-      name: "Evals & guardrails",
+      type: "Independent control",
+      name: "Verify decision",
       description: "Checks grounding, policy compliance, contradiction, sensitive-data handling, required evidence, confidence, and escalation rules.",
       inputs: ["Draft decision", "Evidence graph", "Evaluation suite", "Control thresholds"],
       control: "The verifier is separated from synthesis and can block release, lower confidence, require human review, or request more evidence."
     },
     review: {
-      type: "HUMAN CONTROL",
-      name: "Exception approval",
+      type: "Human review",
+      name: "Review exception",
       description: "Presents the evidence, recommendation, policy basis, uncertainty, and available actions to an accountable reviewer.",
       inputs: ["Decision packet", "Evidence links", "Risk summary", "Reviewer role"],
       control: "The reviewer must record a rationale. Overrides, evidence requests, and declines are retained as auditable decision events."
     },
     execute: {
-      type: "ACTION ORCHESTRATOR",
-      name: "Execute return",
+      type: "Action orchestration",
+      name: "Execute resolution",
       description: "Performs only the approved, reversible enterprise actions: return creation, inventory reservation, refund staging, or case updates.",
       inputs: ["Approved action", "Idempotency key", "Customer-scoped credentials"],
       control: "Actions use exactly-once semantics, bounded retries, timeout handling, and fallback queues for unavailable downstream systems."
     },
     response: {
-      type: "CUSTOMER OUTPUT + AUDIT",
-      name: "Response & audit",
+      type: "Customer output and audit",
+      name: "Notify and record",
       description: "Creates a clear customer response, excludes internal risk details, and seals the run with evidence and decision lineage.",
       inputs: ["Executed outcome", "Safe explanation", "Audit events"],
       control: "The response cannot claim an action succeeded unless the execution receipt exists. All source and approval references are retained."
