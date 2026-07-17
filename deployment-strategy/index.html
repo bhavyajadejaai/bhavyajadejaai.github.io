@@ -1,22 +1,159 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f7f2ea">
-  <title>Deployment Strategy — Bhavya Jadeja</title>
-  <meta name="description" content="A practical article series by Bhavya Jadeja on moving enterprise AI from an approved use case into a governed, adopted production service.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+
+  <title>Enterprise AI Deployment Strategy | Bhavya Jadeja</title>
+  <meta name="description" content="A practical series on workflow discovery, use-case prioritisation, operating models, agent evals, governance, launch and production management for enterprise AI.">
   <meta name="author" content="Bhavya Jadeja">
+  <link rel="canonical" href="https://bhavyajadejaai.github.io/deployment-strategy/">
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Deployment Strategy — Bhavya Jadeja">
-  <meta property="og:description" content="A practical field guide to enterprise AI deployment.">
-  <meta property="og:image" content="../assets/bhavya-jadeja-social-card.png">
+  <meta property="og:site_name" content="Bhavya Jadeja">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:url" content="https://bhavyajadejaai.github.io/deployment-strategy/">
+  <meta property="og:title" content="Enterprise AI Deployment Strategy | Bhavya Jadeja">
+  <meta property="og:description" content="A practical field guide to moving enterprise AI into a reliable, governed and adopted production service.">
+  <meta property="og:image" content="https://bhavyajadejaai.github.io/assets/bhavya-jadeja-social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deployment Strategy by Bhavya Jadeja">
+
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Enterprise AI Deployment Strategy | Bhavya Jadeja">
+  <meta name="twitter:description" content="A practical field guide to enterprise AI deployment, evaluation, governance, launch and production management.">
+  <meta name="twitter:image" content="https://bhavyajadejaai.github.io/assets/bhavya-jadeja-social-card.png">
+  <meta name="twitter:image:alt" content="Deployment Strategy by Bhavya Jadeja">
+
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles-v5.css?v=5">
   <link rel="stylesheet" href="strategy.css?v=5">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://bhavyajadejaai.github.io/deployment-strategy/#webpage",
+      "url": "https://bhavyajadejaai.github.io/deployment-strategy/",
+      "name": "Enterprise AI Deployment Strategy",
+      "description": "A practical article series on workflow discovery, use-case prioritisation, operating models, agent evaluation, governance, launch, adoption, and production management.",
+      "inLanguage": "en-AU",
+      "isPartOf": {
+        "@id": "https://bhavyajadejaai.github.io/#website"
+      },
+      "author": {
+        "@id": "https://bhavyajadejaai.github.io/#person"
+      },
+      "mainEntity": {
+        "@id": "https://bhavyajadejaai.github.io/deployment-strategy/#series"
+      },
+      "breadcrumb": {
+        "@id": "https://bhavyajadejaai.github.io/deployment-strategy/#breadcrumb"
+      },
+      "dateModified": "2026-07-17"
+    },
+    {
+      "@type": "CreativeWorkSeries",
+      "@id": "https://bhavyajadejaai.github.io/deployment-strategy/#series",
+      "name": "Deployment Strategy",
+      "url": "https://bhavyajadejaai.github.io/deployment-strategy/",
+      "description": "A six-stage field guide to moving enterprise AI from workflow discovery into a governed, adopted, and managed production service.",
+      "author": {
+        "@id": "https://bhavyajadejaai.github.io/#person"
+      },
+      "inLanguage": "en-AU",
+      "keywords": [
+        "enterprise AI deployment strategy",
+        "AI agent operating model",
+        "AI agent evaluation",
+        "AI governance",
+        "production AI operations"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://bhavyajadejaai.github.io/deployment-strategy/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bhavyajadejaai.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Deployment Strategy",
+          "item": "https://bhavyajadejaai.github.io/deployment-strategy/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bhavyajadejaai.github.io/#website",
+      "url": "https://bhavyajadejaai.github.io/",
+      "name": "Bhavya Jadeja",
+      "description": "Enterprise AI deployment strategy, production transformation, and practical deployment writing by Bhavya Jadeja.",
+      "inLanguage": "en-AU"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://bhavyajadejaai.github.io/#person",
+      "name": "Bhavya Jadeja",
+      "url": "https://bhavyajadejaai.github.io/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://bhavyajadejaai.github.io/assets/bhavya-jadeja-profile.jpg",
+        "width": 400,
+        "height": 400
+      },
+      "jobTitle": "Senior Principal Consultant",
+      "description": "Sydney-based enterprise deployment practitioner focused on AI deployment strategy, agent operating models, evaluation, governance, adoption, and production operations across JAPAC.",
+      "email": "mailto:bhavya.jadeja.ai@gmail.com",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Oracle",
+        "url": "https://www.oracle.com/"
+      },
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Puranix.ai"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Curtin University",
+        "url": "https://www.curtin.edu.au/"
+      },
+      "workLocation": {
+        "@type": "City",
+        "name": "Sydney, Australia"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/bhavya-jadeja/",
+        "https://github.com/bhavyajadejaai"
+      ],
+      "knowsAbout": [
+        "Enterprise AI deployment strategy",
+        "AI agent operating models",
+        "AI agent evaluation",
+        "AI governance",
+        "Human-in-the-loop controls",
+        "Production AI operations",
+        "Enterprise SaaS transformation",
+        "Change management and adoption",
+        "JAPAC enterprise delivery"
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body class="strategy-page">
   <a class="skip-link" href="#main-content">Skip to content</a>

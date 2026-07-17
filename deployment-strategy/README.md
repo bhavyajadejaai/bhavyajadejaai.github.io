@@ -1,20 +1,73 @@
-# Publishing Deployment Strategy articles
+# Publishing a Deployment Strategy article
 
-The public series landing page is `deployment-strategy/index.html`.
+## 1. Duplicate the template
 
-## Add a new article
+Copy:
 
-1. Duplicate the `article-template` folder.
-2. Rename the duplicate with a short URL slug, for example:
+```text
+deployment-strategy/article-template/
+```
 
-   `start-with-the-workflow-not-the-model`
+Rename the copied folder to a lowercase, hyphenated URL slug, for example:
 
-3. Open the copied `index.html` and replace every item marked `REPLACE`.
-4. Add the article link to:
-   - `deployment-strategy/index.html`
-   - the Deployment Strategy section in the root `index.html`
-5. Commit the files to GitHub.
+```text
+deployment-strategy/start-with-the-workflow-not-the-model/
+```
 
-The article will then be available at:
+## 2. Replace every template marker
 
-`/deployment-strategy/YOUR-SLUG/`
+Open the copied `index.html` and search for:
+
+```text
+REPLACE
+```
+
+Replace every marker, including:
+
+- article title
+- article description
+- article slug
+- series number
+- visible publication date
+- ISO publication and modification dates (`YYYY-MM-DD`)
+- image description
+- primary and secondary topics
+- article introduction, headings, and body
+
+## 3. Remove noindex
+
+Delete this line from the copied article before publishing:
+
+```html
+<meta name="robots" content="noindex,follow">
+```
+
+Keep that line in the original `article-template` folder.
+
+## 4. Add the article to the series page and homepage
+
+Update:
+
+```text
+deployment-strategy/index.html
+index.html
+```
+
+Link to the folder URL with a trailing slash.
+
+## 5. Add the article to the sitemap
+
+Add an entry to the root `sitemap.xml`:
+
+```xml
+<url>
+  <loc>https://bhavyajadejaai.github.io/deployment-strategy/YOUR-ARTICLE-SLUG/</loc>
+  <lastmod>YYYY-MM-DD</lastmod>
+</url>
+```
+
+Do not add drafts or the article template.
+
+## 6. Publish and inspect
+
+Commit the files, wait for GitHub Pages to deploy, then test the article on desktop and mobile. After Google Search Console is connected, inspect the article URL and request indexing.
